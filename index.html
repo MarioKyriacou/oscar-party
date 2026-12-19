@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 2027 Oscars Viewing Party</title>
+  <!-- Google Fonts for an editorial Hollywood feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Hero Section -->
+    <header class="hero">
+      <p class="eyebrow">You Are Cordially Invited To</p>
+      <h1>The Oscars<br /><span>Viewing Party</span></h1>
+      <div class="divider">
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+        </svg>
+        <span></span>
+      </div>
+      <p class="subtitle">An evening of cinema, champagne, and red carpet glamour</p>
+
+      <!-- Countdown Timer -->
+      <div class="countdown" id="countdown" aria-label="Countdown to the party">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Mins</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Secs</small>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#rsvp" class="btn btn-primary">RSVP Now</a>
+        <a href="#ballot" class="btn btn-outline">Cast Predictions</a>
+      </div>
+    </header>
+
+    <!-- Event Details -->
+    <section class="section details" id="details">
+      <div class="grid-3">
+        <div class="card">
+          <h3>When</h3>
+          <p class="highlight">Sunday, March 14, 2027</p>
+          <p>Red Carpet Arrivals: 6:30 PM<br />Ceremony Begins: 8:00 PM</p>
+        </div>
+        <div class="card">
+          <h3>Where</h3>
+          <p class="highlight">The Screening Room</p>
+          <p>123 Hollywood Blvd<br />Los Angeles, CA</p>
+        </div>
+        <div class="card">
+          <h3>Dress Code</h3>
+          <p class="highlight">Black Tie Optional</p>
+          <p>Bring your finest red carpet look—or elevated Hollywood chic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evening Schedule -->
+    <section class="section schedule" id="schedule">
+      <h2>The Evening</h2>
+      <ul class="timeline">
+        <li>
+          <span class="time">6:30 PM</span>
+          <div class="event-info">
+            <h4>Red Carpet &amp; Champagne</h4>
+            <p>Walk the carpet, grab a welcome glass, and snap a photo at the backdrop.</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">7:15 PM</span>
+          <div class="event-info">
+            <h4>Final Ballot Submission</h4>
+            <p>Lock in your Oscars predictions before the first envelope is opened.</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">8:00 PM</span>
+          <div class="event-info">
+            <h4>The 99th Academy Awards</h4>
+            <p>Settle in with themed cocktails, canapés, and live commercial-break trivia.</p>
+          </div>
+        </li>
+        <li>
+          <span class="time">11:30 PM</span>
+          <div class="event-info">
+            <h4>Winner's Toast</h4>
+            <p>We tally the ballots and crown our party's Best Predictor with a prize.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Ballot Section -->
+    <section class="section ballot-section" id="ballot">
+      <div class="banner">
+        <p class="eyebrow">Friendly Competition</p>
+        <h2>Cast Your Predictions</h2>
+        <p>
+          Think you know who will take home Best Picture? Fill out your digital ballot
+          before the ceremony starts to compete for the grand prize.
+        </p>
+        <!-- Replace with your Google Form link -->
+        <a
+          href="https://docs.google.com/forms/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Open Oscars Ballot
+        </a>
+      </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="section rsvp-section" id="rsvp">
+      <h2>Kindly Reply</h2>
+      <p class="rsvp-text">
+        Please let us know if you'll be joining us by <strong>March 1, 2027</strong>,
+        along with any dietary requirements.
+      </p>
+      <!-- Replace mailto link with your Google Form RSVP link if preferred -->
+      <a
+        href="mailto:host@example.com?subject=Oscars%20Party%20RSVP"
+        class="btn btn-gold"
+      >
+        Confirm Attendance
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Hosted by Your Name &bull; See you on the red carpet</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
