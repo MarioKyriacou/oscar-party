@@ -21,14 +21,35 @@
       <h1>The Oscars<br /><span>Viewing Party</span></h1>
       <div class="divider">
         <span></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+        <svg class="statue-icon" viewBox="0 0 64 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Head -->
+          <ellipse cx="32" cy="14" rx="5.5" ry="6.8" />
+          <!-- Neck -->
+          <rect x="29.5" y="19.5" width="5" height="4.5" />
+          <!-- Torso, Folded Arms & Legs -->
+          <path d="
+            M29.5 23.5
+            C22 23.5, 17 26.5, 17.5 33
+            C18 41, 20.5 48, 23 53
+            C24.5 56, 24.5 61, 23.8 66
+            L25.8 99.5
+            L38.2 99.5
+            L40.2 66
+            C39.5 61, 39.5 56, 41 53
+            C43.5 48, 46 41, 46.5 33
+            C47 26.5, 42 23.5, 34.5 23.5
+            Z" />
+          <!-- Tiered Film-Reel Pedestal -->
+          <rect x="23" y="100.5" width="18" height="3.5" rx="1.5" />
+          <path d="M21 105.5h22l1.5 6h-25z" />
+          <path d="M18 113h28l1 6.5H17z" />
+          <rect x="15.5" y="120.5" width="33" height="2.8" rx="1.2" />
         </svg>
         <span></span>
       </div>
       <p class="subtitle">An evening of cinema, champagne, and red carpet glamour</p>
 
-      <!-- Countdown Timer -->
+      <!-- Main Party Countdown Timer -->
       <div class="countdown" id="countdown" aria-label="Countdown to the party">
         <div class="time-box">
           <span id="days">00</span>
@@ -50,7 +71,7 @@
 
       <div class="hero-actions">
         <a href="#rsvp" class="btn btn-primary">RSVP Now</a>
-        <a href="#ballot" class="btn btn-outline">Cast Predictions</a>
+        <a href="#ballot" class="btn btn-outline">Predictions (TBA)</a>
       </div>
     </header>
 
@@ -60,12 +81,12 @@
         <div class="card">
           <h3>When</h3>
           <p class="highlight">Sunday, March 14, 2027</p>
-          <p>Red Carpet Arrivals: 6:30 PM<br />Ceremony Begins: 8:00 PM</p>
+          <p>Red Carpet Arrivals: 8:00 PM<br />Ceremony Begins: 11:00 PM</p>
         </div>
         <div class="card">
           <h3>Where</h3>
           <p class="highlight">The Screening Room</p>
-          <p>123 Hollywood Blvd<br />Los Angeles, CA</p>
+          <p>TBA</p>
         </div>
         <div class="card">
           <h3>Dress Code</h3>
@@ -80,28 +101,28 @@
       <h2>The Evening</h2>
       <ul class="timeline">
         <li>
-          <span class="time">6:30 PM</span>
+          <span class="time">8:00 PM</span>
           <div class="event-info">
             <h4>Red Carpet &amp; Champagne</h4>
             <p>Walk the carpet, grab a welcome glass, and snap a photo at the backdrop.</p>
           </div>
         </li>
         <li>
-          <span class="time">7:15 PM</span>
+          <span class="time">10:45 PM</span>
           <div class="event-info">
             <h4>Final Ballot Submission</h4>
             <p>Lock in your Oscars predictions before the first envelope is opened.</p>
           </div>
         </li>
         <li>
-          <span class="time">8:00 PM</span>
+          <span class="time">11:00 PM</span>
           <div class="event-info">
             <h4>The 99th Academy Awards</h4>
             <p>Settle in with themed cocktails, canapés, and live commercial-break trivia.</p>
           </div>
         </li>
         <li>
-          <span class="time">11:30 PM</span>
+          <span class="time">2:00 AM</span>
           <div class="event-info">
             <h4>Winner's Toast</h4>
             <p>We tally the ballots and crown our party's Best Predictor with a prize.</p>
@@ -110,24 +131,56 @@
       </ul>
     </section>
 
-    <!-- Ballot Section -->
+    <!-- Menu Section (Food, Drinks & Snacks) -->
+    <section class="section menu-section" id="menu">
+      <h2>Food, Drinks &amp; Snacks</h2>
+      <div class="banner menu-banner">
+        <p class="eyebrow">Inspired By The Nominees</p>
+        <p>
+          Expect a full spread of food, themed cocktails, and cinema snacks inspired
+          by this year's nominees across <strong>all categories</strong>—not just
+          Best Picture. Check back after January 21, 2027, for a sneak peek at the menu!
+        </p>
+      </div>
+    </section>
+
+    <!-- Ballot Section & House Rule -->
     <section class="section ballot-section" id="ballot">
       <div class="banner">
         <p class="eyebrow">Friendly Competition</p>
-        <h2>Cast Your Predictions</h2>
+        <h2>Predictions Ballot</h2>
         <p>
-          Think you know who will take home Best Picture? Fill out your digital ballot
-          before the ceremony starts to compete for the grand prize.
+          Official nominations for the 99th Academy Awards drop on
+          <strong>Thursday, January 21, 2027</strong>. Check back shortly after
+          to lock in your picks and compete for the grand prize.
         </p>
-        <!-- Replace with your Google Form link -->
-        <a
-          href="https://docs.google.com/forms/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          Open Oscars Ballot
-        </a>
+
+        <!-- Mini Nominees Countdown -->
+        <div class="mini-countdown" id="nominees-countdown" aria-label="Countdown to nominations">
+          <p class="mini-countdown-label">Nominations Announced In</p>
+          <div class="mini-time-row">
+            <span id="nom-days">00</span>d :
+            <span id="nom-hours">00</span>h :
+            <span id="nom-minutes">00</span>m :
+            <span id="nom-seconds">00</span>s
+          </div>
+        </div>
+
+        <br />
+
+        <!-- Replace this div with your Google Form <a> button once nominees are out -->
+        <div class="btn btn-disabled" aria-disabled="true">
+          Opening After January 21, 2027
+        </div>
+
+        <div class="house-rule">
+          <span class="rule-label">Official Party Rule</span>
+          <p>
+            Once the nominees are announced, <strong>every guest must watch <span class="emphasize-red">ALL</span> 10
+            Best Picture nominees</strong> before the ceremony. No excuses. Get your
+            watchlist ready!
+          </p>
+        </div>
       </div>
     </section>
 
@@ -149,7 +202,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-      <p>Hosted by Your Name &bull; See you on the red carpet</p>
+      <p>Hosted by Mario &bull; See you on the red carpet</p>
     </footer>
   </div>
 

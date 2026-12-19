@@ -98,9 +98,9 @@ h1, h2, h3, h4 {
 }
 
 .divider svg {
-  width: 18px;
-  height: 18px;
-  fill: var(--red);
+  width: 28px;
+  height: 56px;
+  fill: var(--gold); /* Change to var(--red) if you prefer it crimson */
 }
 
 .subtitle {
@@ -110,7 +110,7 @@ h1, h2, h3, h4 {
   margin: 0 auto 2.5rem;
 }
 
-/* Countdown */
+/* Main Countdown */
 .countdown {
   display: flex;
   justify-content: center;
@@ -198,6 +198,14 @@ h1, h2, h3, h4 {
   border-color: var(--red);
 }
 
+.btn-disabled {
+  background-color: transparent;
+  color: var(--muted);
+  border: 1px dashed var(--gold);
+  cursor: default;
+  pointer-events: none;
+}
+
 /* Sections */
 .section {
   padding: 3rem 1rem;
@@ -283,6 +291,23 @@ h1, h2, h3, h4 {
   color: var(--muted);
 }
 
+/* Menu Banner */
+.menu-banner {
+  background-color: var(--bg-offwhite);
+  border: 1px solid var(--border);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.menu-banner p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 auto;
+  max-width: 560px;
+}
+
 /* Ballot Banner */
 .ballot-section .banner {
   background-color: var(--bg-offwhite);
@@ -295,11 +320,60 @@ h1, h2, h3, h4 {
   margin-bottom: 0.75rem;
 }
 
-.ballot-section .banner p:not(.eyebrow) {
+.ballot-section .banner p:not(.eyebrow):not(.mini-countdown-label) {
   max-width: 520px;
   margin: 0 auto 1.75rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+/* Mini Nominees Countdown */
+.mini-countdown {
+  margin: 0 auto 1.75rem;
+  padding: 0.75rem 1.25rem;
+  display: inline-block;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.mini-countdown-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.mini-time-row {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+
+/* Official Party Rule Callout */
+.house-rule {
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--border);
+  max-width: 520px;
+}
+
+.rule-label {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--red);
+  margin-bottom: 0.4rem;
+}
+
+.house-rule p {
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin: 0 auto;
 }
 
 /* RSVP */
@@ -339,4 +413,10 @@ h1, h2, h3, h4 {
     flex-direction: column;
     gap: 0.25rem;
   }
+}
+
+.emphasize-red {
+  color: var(--red);
+  text-transform: uppercase;
+  font-weight: 700;
 }
