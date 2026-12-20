@@ -1,5 +1,5 @@
-// --- Main Countdown for the Oscars Party (March 14, 2027 at 6:30 PM) ---
-const partyDate = new Date("March 14, 2027 18:30:00").getTime();
+// --- Main Countdown for the Oscars Party (March 14, 2027 at 8:00 PM) ---
+const partyDate = new Date("March 14, 2027 20:00:00").getTime();
 
 const daysEl = document.getElementById("days");
 const hoursEl = document.getElementById("hours");

@@ -376,6 +376,12 @@ h1, h2, h3, h4 {
   margin: 0 auto;
 }
 
+.emphasize-red {
+  color: var(--red);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
 /* RSVP */
 .rsvp-section {
   text-align: center;
@@ -399,6 +405,10 @@ h1, h2, h3, h4 {
   color: var(--muted);
 }
 
+.mobile-break {
+  display: none;
+}
+
 /* Mobile Adjustments */
 @media (max-width: 600px) {
   body {
@@ -406,17 +416,52 @@ h1, h2, h3, h4 {
   }
 
   .page-frame {
-    padding: 2rem 1.25rem;
+    padding: 2rem 1.15rem;
   }
 
+  /* Keep all 4 countdown boxes on a single row */
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .time-box {
+    min-width: 0;
+    padding: 0.7rem 0.25rem;
+  }
+
+  .time-box span {
+    font-size: 1.55rem;
+  }
+
+  .time-box small {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* Fix the giant gap under times in the timeline */
   .timeline li {
     flex-direction: column;
     gap: 0.25rem;
   }
-}
 
-.emphasize-red {
-  color: var(--red);
-  text-transform: uppercase;
-  font-weight: 700;
+  .timeline .time {
+    flex: none;
+    width: auto;
+  }
+
+  /* Clean 2-line footer on mobile */
+  .desktop-dot {
+    display: none;
+  }
+
+  .mobile-break {
+    display: inline;
+  }
+
+  .footer {
+    font-size: 0.72rem;
+    line-height: 1.9;
+  }
 }
