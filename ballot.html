@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictions Ballot &bull; The 2027 Oscars Viewing Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Back Link -->
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Back to Invitation</span>
+      </a>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero rsvp-hero">
+      <p class="eyebrow">Friendly Competition &bull; All 24 Categories</p>
+      <h1>Predictions <span>Ballot</span></h1>
+      <div class="divider">
+        <span></span>
+        <svg class="statue-icon" viewBox="0 0 64 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="32" cy="14" rx="5.5" ry="6.8" />
+          <rect x="29.5" y="19.5" width="5" height="4.5" />
+          <path d="
+            M29.5 23.5
+            C22 23.5, 17 26.5, 17.5 33
+            C18 41, 20.5 48, 23 53
+            C24.5 56, 24.5 61, 23.8 66
+            L25.8 99.5
+            L38.2 99.5
+            L40.2 66
+            C39.5 61, 39.5 56, 41 53
+            C43.5 48, 46 41, 46.5 33
+            C47 26.5, 42 23.5, 34.5 23.5
+            Z" />
+          <rect x="23" y="100.5" width="18" height="3.5" rx="1.5" />
+          <path d="M21 105.5h22l1.5 6h-25z" />
+          <path d="M18 113h28l1 6.5H17z" />
+          <rect x="15.5" y="120.5" width="33" height="2.8" rx="1.2" />
+        </svg>
+        <span></span>
+      </div>
+      <p class="subtitle">
+        Currently populated with 2026 (98th Oscars) nominees as placeholders.
+        Check back after <strong>January 21, 2027</strong> for the official ballot!
+      </p>
+    </header>
+
+    <!-- Ballot Form -->
+    <section class="rsvp-page-section">
+      <form
+        class="rsvp-form ballot-form"
+        id="ballot-form"
+        action="https://formspree.io/f/maejpwgg"
+        method="POST"
+        novalidate
+      >
+      <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ballot-name">Full Name</label>
+            <input type="text" id="ballot-name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="ballot-email">Email Address</label>
+            <input type="email" id="ballot-email" name="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <!-- 1. Best Picture -->
+        <div class="form-group">
+          <span class="field-label">1. Best Picture</span>
+          <div class="custom-select" data-name="best_picture">
+            <input type="hidden" name="best_picture" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Bugonia">Bugonia</li>
+              <li role="option" data-value="F1">F1</li>
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Hamnet">Hamnet</li>
+              <li role="option" data-value="Marty Supreme">Marty Supreme</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="The Secret Agent">The Secret Agent</li>
+              <li role="option" data-value="Sentimental Value">Sentimental Value</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+              <li role="option" data-value="Train Dreams">Train Dreams</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 2. Best Director -->
+        <div class="form-group">
+          <span class="field-label">2. Best Director</span>
+          <div class="custom-select" data-name="best_director">
+            <input type="hidden" name="best_director" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Paul Thomas Anderson – One Battle After Another">Paul Thomas Anderson – One Battle After Another</li>
+              <li role="option" data-value="Ryan Coogler – Sinners">Ryan Coogler – Sinners</li>
+              <li role="option" data-value="Josh Safdie – Marty Supreme">Josh Safdie – Marty Supreme</li>
+              <li role="option" data-value="Joachim Trier – Sentimental Value">Joachim Trier – Sentimental Value</li>
+              <li role="option" data-value="Chloé Zhao – Hamnet">Chloé Zhao – Hamnet</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3. Best Actor -->
+        <div class="form-group">
+          <span class="field-label">3. Best Actor in a Leading Role</span>
+          <div class="custom-select" data-name="best_actor">
+            <input type="hidden" name="best_actor" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Timothée Chalamet – Marty Supreme">Timothée Chalamet – Marty Supreme</li>
+              <li role="option" data-value="Leonardo DiCaprio – One Battle After Another">Leonardo DiCaprio – One Battle After Another</li>
+              <li role="option" data-value="Ethan Hawke – Blue Moon">Ethan Hawke – Blue Moon</li>
+              <li role="option" data-value="Michael B. Jordan – Sinners">Michael B. Jordan – Sinners</li>
+              <li role="option" data-value="Wagner Moura – The Secret Agent">Wagner Moura – The Secret Agent</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Best Actress -->
+        <div class="form-group">
+          <span class="field-label">4. Best Actress in a Leading Role</span>
+          <div class="custom-select" data-name="best_actress">
+            <input type="hidden" name="best_actress" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Jessie Buckley – Hamnet">Jessie Buckley – Hamnet</li>
+              <li role="option" data-value="Rose Byrne – If I Had Legs I'd Kick You">Rose Byrne – If I Had Legs I'd Kick You</li>
+              <li role="option" data-value="Kate Hudson – Song Sung Blue">Kate Hudson – Song Sung Blue</li>
+              <li role="option" data-value="Renate Reinsve – Sentimental Value">Renate Reinsve – Sentimental Value</li>
+              <li role="option" data-value="Emma Stone – Bugonia">Emma Stone – Bugonia</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5. Best Supporting Actor -->
+        <div class="form-group">
+          <span class="field-label">5. Best Actor in a Supporting Role</span>
+          <div class="custom-select" data-name="best_supporting_actor">
+            <input type="hidden" name="best_supporting_actor" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Benicio del Toro – One Battle After Another">Benicio del Toro – One Battle After Another</li>
+              <li role="option" data-value="Jacob Elordi – Frankenstein">Jacob Elordi – Frankenstein</li>
+              <li role="option" data-value="Delroy Lindo – Sinners">Delroy Lindo – Sinners</li>
+              <li role="option" data-value="Sean Penn – One Battle After Another">Sean Penn – One Battle After Another</li>
+              <li role="option" data-value="Stellan Skarsgård – Sentimental Value">Stellan Skarsgård – Sentimental Value</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6. Best Supporting Actress -->
+        <div class="form-group">
+          <span class="field-label">6. Best Actress in a Supporting Role</span>
+          <div class="custom-select" data-name="best_supporting_actress">
+            <input type="hidden" name="best_supporting_actress" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Elle Fanning – Sentimental Value">Elle Fanning – Sentimental Value</li>
+              <li role="option" data-value="Inga Ibsdotter Lilleaas – Sentimental Value">Inga Ibsdotter Lilleaas – Sentimental Value</li>
+              <li role="option" data-value="Amy Madigan – Weapons">Amy Madigan – Weapons</li>
+              <li role="option" data-value="Wunmi Mosaku – Sinners">Wunmi Mosaku – Sinners</li>
+              <li role="option" data-value="Teyana Taylor – One Battle After Another">Teyana Taylor – One Battle After Another</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 7. Best Casting (New Category) -->
+        <div class="form-group">
+          <span class="field-label">7. Best Casting</span>
+          <div class="custom-select" data-name="best_casting">
+            <input type="hidden" name="best_casting" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Gabriel Domingues – The Secret Agent">Gabriel Domingues – The Secret Agent</li>
+              <li role="option" data-value="Nina Gold – Hamnet">Nina Gold – Hamnet</li>
+              <li role="option" data-value="Cassandra Kulukundis – One Battle After Another">Cassandra Kulukundis – One Battle After Another</li>
+              <li role="option" data-value="Francine Maisler – Sinners">Francine Maisler – Sinners</li>
+              <li role="option" data-value="Jennifer Venditti – Marty Supreme">Jennifer Venditti – Marty Supreme</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 8. Best Original Screenplay -->
+        <div class="form-group">
+          <span class="field-label">8. Best Original Screenplay</span>
+          <div class="custom-select" data-name="best_original_screenplay">
+            <input type="hidden" name="best_original_screenplay" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Blue Moon">Blue Moon</li>
+              <li role="option" data-value="It Was Just an Accident">It Was Just an Accident</li>
+              <li role="option" data-value="Marty Supreme">Marty Supreme</li>
+              <li role="option" data-value="Sentimental Value">Sentimental Value</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 9. Best Adapted Screenplay -->
+        <div class="form-group">
+          <span class="field-label">9. Best Adapted Screenplay</span>
+          <div class="custom-select" data-name="best_adapted_screenplay">
+            <input type="hidden" name="best_adapted_screenplay" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Bugonia">Bugonia</li>
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Hamnet">Hamnet</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="Train Dreams">Train Dreams</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 10. Best Animated Feature -->
+        <div class="form-group">
+          <span class="field-label">10. Best Animated Feature Film</span>
+          <div class="custom-select" data-name="best_animated_feature">
+            <input type="hidden" name="best_animated_feature" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Arco">Arco</li>
+              <li role="option" data-value="Elio">Elio</li>
+              <li role="option" data-value="KPop Demon Hunters">KPop Demon Hunters</li>
+              <li role="option" data-value="Little Amélie or the Character of Rain">Little Amélie or the Character of Rain</li>
+              <li role="option" data-value="Zootopia 2">Zootopia 2</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 11. Best International Feature -->
+        <div class="form-group">
+          <span class="field-label">11. Best International Feature Film</span>
+          <div class="custom-select" data-name="best_international">
+            <input type="hidden" name="best_international" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="It Was Just an Accident (France)">It Was Just an Accident (France)</li>
+              <li role="option" data-value="The Secret Agent (Brazil)">The Secret Agent (Brazil)</li>
+              <li role="option" data-value="Sentimental Value (Norway)">Sentimental Value (Norway)</li>
+              <li role="option" data-value="Sirāt (Spain)">Sirāt (Spain)</li>
+              <li role="option" data-value="The Voice of Hind Rajab (Tunisia)">The Voice of Hind Rajab (Tunisia)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 12. Best Documentary Feature -->
+        <div class="form-group">
+          <span class="field-label">12. Best Documentary Feature Film</span>
+          <div class="custom-select" data-name="best_documentary_feature">
+            <input type="hidden" name="best_documentary_feature" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="The Alabama Solution">The Alabama Solution</li>
+              <li role="option" data-value="Come See Me in the Good Light">Come See Me in the Good Light</li>
+              <li role="option" data-value="Cutting Through Rocks">Cutting Through Rocks</li>
+              <li role="option" data-value="Mr. Nobody Against Putin">Mr. Nobody Against Putin</li>
+              <li role="option" data-value="The Perfect Neighbor">The Perfect Neighbor</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 13. Best Cinematography -->
+        <div class="form-group">
+          <span class="field-label">13. Best Cinematography</span>
+          <div class="custom-select" data-name="best_cinematography">
+            <input type="hidden" name="best_cinematography" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Marty Supreme">Marty Supreme</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+              <li role="option" data-value="Train Dreams">Train Dreams</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 14. Best Film Editing -->
+        <div class="form-group">
+          <span class="field-label">14. Best Film Editing</span>
+          <div class="custom-select" data-name="best_editing">
+            <input type="hidden" name="best_editing" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="F1">F1</li>
+              <li role="option" data-value="Marty Supreme">Marty Supreme</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="Sentimental Value">Sentimental Value</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 15. Best Production Design -->
+        <div class="form-group">
+          <span class="field-label">15. Best Production Design</span>
+          <div class="custom-select" data-name="best_production_design">
+            <input type="hidden" name="best_production_design" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Hamnet">Hamnet</li>
+              <li role="option" data-value="Marty Supreme">Marty Supreme</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 16. Best Costume Design -->
+        <div class="form-group">
+          <span class="field-label">16. Best Costume Design</span>
+          <div class="custom-select" data-name="best_costume_design">
+            <input type="hidden" name="best_costume_design" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Avatar: Fire and Ash">Avatar: Fire and Ash</li>
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Hamnet">Hamnet</li>
+              <li role="option" data-value="Marty Supreme">Marty Supreme</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 17. Best Makeup and Hairstyling -->
+        <div class="form-group">
+          <span class="field-label">17. Best Makeup and Hairstyling</span>
+          <div class="custom-select" data-name="best_makeup">
+            <input type="hidden" name="best_makeup" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Kokuho">Kokuho</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+              <li role="option" data-value="The Smashing Machine">The Smashing Machine</li>
+              <li role="option" data-value="The Ugly Stepsister">The Ugly Stepsister</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 18. Best Sound -->
+        <div class="form-group">
+          <span class="field-label">18. Best Sound</span>
+          <div class="custom-select" data-name="best_sound">
+            <input type="hidden" name="best_sound" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="F1">F1</li>
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+              <li role="option" data-value="Sirāt">Sirāt</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 19. Best Visual Effects -->
+        <div class="form-group">
+          <span class="field-label">19. Best Visual Effects</span>
+          <div class="custom-select" data-name="best_vfx">
+            <input type="hidden" name="best_vfx" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Avatar: Fire and Ash">Avatar: Fire and Ash</li>
+              <li role="option" data-value="F1">F1</li>
+              <li role="option" data-value="Jurassic World Rebirth">Jurassic World Rebirth</li>
+              <li role="option" data-value="The Lost Bus">The Lost Bus</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 20. Best Original Score -->
+        <div class="form-group">
+          <span class="field-label">20. Best Original Score</span>
+          <div class="custom-select" data-name="best_score">
+            <input type="hidden" name="best_score" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Bugonia">Bugonia</li>
+              <li role="option" data-value="Frankenstein">Frankenstein</li>
+              <li role="option" data-value="Hamnet">Hamnet</li>
+              <li role="option" data-value="One Battle After Another">One Battle After Another</li>
+              <li role="option" data-value="Sinners">Sinners</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 21. Best Original Song -->
+        <div class="form-group">
+          <span class="field-label">21. Best Original Song</span>
+          <div class="custom-select" data-name="best_song">
+            <input type="hidden" name="best_song" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="&quot;Dear Me&quot; – Diane Warren: Relentless">&ldquo;Dear Me&rdquo; – Diane Warren: Relentless</li>
+              <li role="option" data-value="&quot;Golden&quot; – KPop Demon Hunters">&ldquo;Golden&rdquo; – KPop Demon Hunters</li>
+              <li role="option" data-value="&quot;I Lied to You&quot; – Sinners">&ldquo;I Lied to You&rdquo; – Sinners</li>
+              <li role="option" data-value="&quot;Sweet Dreams of Joy&quot; – Viva Verdi!">&ldquo;Sweet Dreams of Joy&rdquo; – Viva Verdi!</li>
+              <li role="option" data-value="&quot;Train Dreams&quot; – Train Dreams">&ldquo;Train Dreams&rdquo; – Train Dreams</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 22. Best Animated Short Film -->
+        <div class="form-group">
+          <span class="field-label">22. Best Animated Short Film</span>
+          <div class="custom-select" data-name="best_animated_short">
+            <input type="hidden" name="best_animated_short" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Butterfly">Butterfly</li>
+              <li role="option" data-value="Forevergreen">Forevergreen</li>
+              <li role="option" data-value="The Girl Who Cried Pearls">The Girl Who Cried Pearls</li>
+              <li role="option" data-value="Retirement Plan">Retirement Plan</li>
+              <li role="option" data-value="The Three Sisters">The Three Sisters</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 23. Best Documentary Short Film -->
+        <div class="form-group">
+          <span class="field-label">23. Best Documentary Short Film</span>
+          <div class="custom-select" data-name="best_documentary_short">
+            <input type="hidden" name="best_documentary_short" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="All the Empty Rooms">All the Empty Rooms</li>
+              <li role="option" data-value="Armed Only with a Camera: The Life and Death of Brent Renaud">Armed Only with a Camera</li>
+              <li role="option" data-value="Children No More: 'Were and Are Gone'">Children No More: &lsquo;Were and Are Gone&rsquo;</li>
+              <li role="option" data-value="The Devil Is Busy">The Devil Is Busy</li>
+              <li role="option" data-value="Perfectly a Strangeness">Perfectly a Strangeness</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 24. Best Live Action Short Film -->
+        <div class="form-group">
+          <span class="field-label">24. Best Live Action Short Film</span>
+          <div class="custom-select" data-name="best_live_action_short">
+            <input type="hidden" name="best_live_action_short" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" data-value="Butcher's Stain">Butcher&rsquo;s Stain</li>
+              <li role="option" data-value="A Friend of Dorothy">A Friend of Dorothy</li>
+              <li role="option" data-value="Jane Austen's Period Drama">Jane Austen&rsquo;s Period Drama</li>
+              <li role="option" data-value="The Singers">The Singers</li>
+              <li role="option" data-value="Two People Exchanging Saliva">Two People Exchanging Saliva</li>
+            </ul>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold form-submit">
+          Lock In Predictions
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Hosted by Mario <span class="desktop-dot">&bull;</span><br class="mobile-break" /> See you on the red carpet</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="ballot.js"></script>
+</body>
+</html>
