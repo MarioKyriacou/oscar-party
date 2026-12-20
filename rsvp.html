@@ -65,8 +65,9 @@
         id="rsvp-form"
         action="https://formspree.io/f/xwlbrelz"
         method="POST"
+        novalidate
       >
-      <input type="hidden" name="_next" value="https://mariokyriacou.github.io//oscars-party/thanks.html" />
+      <input type="hidden" name="_next" value="https://mariokyriacou.github.io/oscar-party/thanks.html" />
         <div class="form-group">
           <label for="guest-name">Full Name</label>
           <input
@@ -198,6 +199,8 @@
             placeholder="Vegetarian, vegan, nut allergy, no shellfish, etc. (or leave blank)"
           ></textarea>
         </div>
+
+        <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
 
         <button type="submit" class="btn btn-gold form-submit">
           Confirm Attendance

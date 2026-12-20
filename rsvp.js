@@ -41,3 +41,44 @@ document.addEventListener("click", () => {
     select.querySelector(".select-trigger").setAttribute("aria-expanded", "false");
   });
 });
+
+// --- Form Validation ---
+const rsvpForm = document.getElementById("rsvp-form");
+const errorBox = document.getElementById("form-error");
+
+if (rsvpForm && errorBox) {
+  rsvpForm.addEventListener("submit", (e) => {
+    const errors = [];
+    const nameInput = document.getElementById("guest-name");
+    const emailInput = document.getElementById("guest-email");
+    const attendanceChecked = rsvpForm.querySelector('input[name="attendance"]:checked');
+
+    // Clear previous states
+    errorBox.classList.remove("visible");
+    errorBox.textContent = "";
+    nameInput.classList.remove("invalid");
+    emailInput.classList.remove("invalid");
+
+    if (!nameInput.value.trim()) {
+      errors.push("Please enter your full name.");
+      nameInput.classList.add("invalid");
+    }
+
+    const emailValue = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailValue || !emailPattern.test(emailValue)) {
+      errors.push("Please enter a valid email address.");
+      emailInput.classList.add("invalid");
+    }
+
+    if (!attendanceChecked) {
+      errors.push("Please select whether you will be attending.");
+    }
+
+    if (errors.length > 0) {
+      e.preventDefault();
+      errorBox.textContent = errors.join(" ");
+      errorBox.classList.add("visible");
+    }
+  });
+}
