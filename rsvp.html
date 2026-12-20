@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSVP &bull; The 2027 Oscars Viewing Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Back Link -->
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">&larr; Back to Invitation</a>
+    </nav>
+
+    <!-- Header -->
+    <header class="hero rsvp-hero">
+      <p class="eyebrow">Sunday, March 14, 2027</p>
+      <h1>Kindly <span>Reply</span></h1>
+      <div class="divider">
+        <span></span>
+        <svg class="statue-icon" viewBox="0 0 64 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="32" cy="14" rx="5.5" ry="6.8" />
+          <rect x="29.5" y="19.5" width="5" height="4.5" />
+          <path d="
+            M29.5 23.5
+            C22 23.5, 17 26.5, 17.5 33
+            C18 41, 20.5 48, 23 53
+            C24.5 56, 24.5 61, 23.8 66
+            L25.8 99.5
+            L38.2 99.5
+            L40.2 66
+            C39.5 61, 39.5 56, 41 53
+            C43.5 48, 46 41, 46.5 33
+            C47 26.5, 42 23.5, 34.5 23.5
+            Z" />
+          <rect x="23" y="100.5" width="18" height="3.5" rx="1.5" />
+          <path d="M21 105.5h22l1.5 6h-25z" />
+          <path d="M18 113h28l1 6.5H17z" />
+          <rect x="15.5" y="120.5" width="33" height="2.8" rx="1.2" />
+        </svg>
+        <span></span>
+      </div>
+      <p class="subtitle">
+        Please let me know if you'll be joining by <strong>March 1, 2027</strong>.
+      </p>
+    </header>
+
+    <!-- RSVP Form -->
+    <section class="rsvp-page-section">
+      <form
+        class="rsvp-form"
+        id="rsvp-form"
+        action="https://formspree.io/f/xwlbrelz"
+        method="POST"
+      >
+        <div class="form-group">
+          <label for="guest-name">Full Name</label>
+          <input
+            type="text"
+            id="guest-name"
+            name="name"
+            placeholder="Your full name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="guest-email">Email Address</label>
+          <input
+            type="email"
+            id="guest-email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <span class="field-label">Will you be attending?</span>
+          <div class="radio-group">
+            <label class="choice-pill">
+              <input type="radio" name="attendance" value="Yes - Walking the red carpet" required />
+              <span>Yes, walking the red carpet</span>
+            </label>
+            <label class="choice-pill">
+              <input type="radio" name="attendance" value="No - Watching from home in spirit" />
+              <span>Sadly, watching from home</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <span class="field-label">Expected Arrival</span>
+            <div class="custom-select" data-name="arrival_time">
+              <input type="hidden" name="arrival_time" value="8:00 PM (Red Carpet)" />
+              <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="select-value">8:00 PM (Red Carpet)</span>
+                <span class="select-arrow" aria-hidden="true"></span>
+              </button>
+              <ul class="select-options" role="listbox">
+                <li role="option" class="selected" data-value="8:00 PM (Red Carpet)">8:00 PM (Red Carpet)</li>
+                <li role="option" data-value="9:00 PM - 10:00 PM">9:00 PM – 10:00 PM</li>
+                <li role="option" data-value="Closer to 10:45 PM">Closer to 10:45 PM</li>
+                <li role="option" data-value="Not attending">N/A</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label">Staying till the 2:00 AM ending?</span>
+            <div class="custom-select" data-name="staying_late">
+              <input type="hidden" name="staying_late" value="Yes" />
+              <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="select-value">Yes</span>
+                <span class="select-arrow" aria-hidden="true"></span>
+              </button>
+              <ul class="select-options" role="listbox">
+                <li role="option" class="selected" data-value="Yes, I'm in it for the long haul">Yes</li>
+                <li role="option" data-value="Maybe / See how the night goes">Maybe / See how it goes</li>
+                <li role="option" data-value="Leaving earlier">Leaving earlier</li>
+                <li role="option" data-value="Not attending">N/A</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="field-label">Drink Preference</span>
+          <div class="custom-select" data-name="drink_preference">
+            <input type="hidden" name="drink_preference" value="Cocktails & Champagne" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Cocktails &amp; Champagne</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" class="selected" data-value="Cocktails & Champagne">Cocktails &amp; Champagne</li>
+              <li role="option" data-value="Beer / Wine">Beer / Wine</li>
+              <li role="option" data-value="Mocktails & Soft Drinks">Mocktails &amp; Soft Drinks</li>
+              <li role="option" data-value="A bit of everything">A bit of everything</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="field-label">Best Picture Watchlist Confidence</span>
+          <div class="custom-select" data-name="watchlist_status">
+            <input type="hidden" name="watchlist_status" value="Already ready for the 10-film rule" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Already on it, bring on the 10 films</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" class="selected" data-value="Already ready for the 10 film rule">Already on it, bring on the 10 films</li>
+              <li role="option" data-value="Will cram them in February">Will cram them all in February</li>
+              <li role="option" data-value="Will try">Will try, can't promise anything</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="field-label">Will you need a place to stay?</span>
+          <div class="custom-select" data-name="accommodation">
+            <input type="hidden" name="accommodation" value="No, heading home after" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">No, heading home after</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              <li role="option" class="selected" data-value="No, heading home after">No, heading home after</li>
+              <li role="option" data-value="Yes, if there's space">Yes, if there's space</li>
+              <li role="option" data-value="Maybe / Let me know options">Maybe / Not sure yet</li>
+              <li role="option" data-value="Not attending">N/A</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="dietary">Dietary Requirements / Allergies</label>
+          <textarea
+            id="dietary"
+            name="dietary"
+            rows="3"
+            placeholder="Vegetarian, vegan, nut allergy, no shellfish, etc. (or leave blank)"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold form-submit">
+          Confirm Attendance
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Hosted by Mario <span class="desktop-dot">&bull;</span><br class="mobile-break" /> See you on the red carpet</p>
+    </footer>
+  </div>
+<script src="rsvp.js"></script>
+</body>
+</html>

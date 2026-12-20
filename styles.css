@@ -465,3 +465,254 @@ h1, h2, h3, h4 {
     line-height: 1.9;
   }
 }
+
+/* Refined Stationery-Style RSVP Form */
+.rsvp-form {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.75rem 2.5rem;
+  box-shadow: 0 12px 35px rgba(36, 31, 28, 0.04);
+}
+
+.form-group {
+  margin-bottom: 1.85rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.rsvp-form label,
+.field-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+/* Minimalist underline inputs */
+.rsvp-form input[type="text"],
+.rsvp-form input[type="email"],
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  color: var(--ink);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.rsvp-form input::placeholder,
+.rsvp-form textarea::placeholder {
+  color: #b5aba2;
+  font-style: italic;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  border-bottom-color: var(--red);
+}
+
+/* Clean custom dropdown arrow */
+.rsvp-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c49a3d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.2rem center;
+  background-size: 1rem;
+  padding-right: 1.75rem;
+  cursor: pointer;
+}
+
+.rsvp-form textarea {
+  resize: vertical;
+  line-height: 1.45;
+  min-height: 60px;
+}
+
+/* Sleek selectable Yes/No cards (hides the ugly default radio dot) */
+.radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.choice-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid var(--border);
+  padding: 0.85rem 0.75rem;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  transition: all 0.25s ease;
+}
+
+.choice-pill input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-pill span {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  transition: color 0.25s ease;
+}
+
+.choice-pill:hover {
+  border-color: var(--gold);
+}
+
+/* Highlighted state when selected */
+.choice-pill:has(input[type="radio"]:checked) {
+  background-color: var(--red);
+  border-color: var(--red);
+}
+
+.choice-pill:has(input[type="radio"]:checked) span {
+  color: var(--surface);
+}
+
+/* Full-width Submit Button */
+.form-submit {
+  width: 100%;
+  background-color: var(--ink);
+  color: var(--surface);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  margin-top: 0.75rem;
+  padding: 1.05rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+.form-submit:hover {
+  background-color: var(--red);
+  border-color: var(--red);
+}
+
+/* Mobile Form Tweaks */
+@media (max-width: 600px) {
+  .rsvp-form {
+    padding: 2rem 1.25rem;
+  }
+
+  .form-row,
+  .radio-group {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* Custom Editorial Dropdowns */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.select-trigger:hover,
+.custom-select.open .select-trigger {
+  border-bottom-color: var(--red);
+}
+
+.select-arrow {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.25s ease;
+}
+
+.custom-select.open .select-arrow {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.select-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  background-color: var(--surface);
+  border: 1px solid var(--gold);
+  box-shadow: 0 14px 30px rgba(36, 31, 28, 0.12);
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.custom-select.open .select-options {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.select-options li {
+  padding: 0.7rem 0.95rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.15rem;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 1px solid rgba(196, 154, 61, 0.18);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.select-options li:last-child {
+  border-bottom: none;
+}
+
+.select-options li:hover {
+  background-color: var(--bg-offwhite);
+  color: var(--red);
+}
+
+.select-options li.selected {
+  background-color: var(--red);
+  color: var(--surface);
+}
