@@ -42,16 +42,19 @@ document.addEventListener("click", () => {
   });
 });
 
-// --- Form Validation ---
+// --- Form Validation & Custom Redirect ---
 const rsvpForm = document.getElementById("rsvp-form");
 const errorBox = document.getElementById("form-error");
 
 if (rsvpForm && errorBox) {
-  rsvpForm.addEventListener("submit", (e) => {
+  rsvpForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
     const errors = [];
     const nameInput = document.getElementById("guest-name");
     const emailInput = document.getElementById("guest-email");
     const attendanceChecked = rsvpForm.querySelector('input[name="attendance"]:checked');
+    const submitBtn = rsvpForm.querySelector('button[type="submit"]');
 
     // Clear previous states
     errorBox.classList.remove("visible");
@@ -76,9 +79,42 @@ if (rsvpForm && errorBox) {
     }
 
     if (errors.length > 0) {
-      e.preventDefault();
       errorBox.textContent = errors.join(" ");
       errorBox.classList.add("visible");
+      return;
+    }
+
+    // Send to Formspree in the background
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(rsvpForm.action, {
+        method: "POST",
+        body: new FormData(rsvpForm),
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        // Redirect directly to your custom thank-you page
+        window.location.href = "thanks.html";
+      } else {
+        const data = await response.json();
+        errorBox.textContent =
+          data?.errors?.map((err) => err.message).join(" ") ||
+          "Something went wrong submitting your RSVP. Please try again.";
+        errorBox.classList.add("visible");
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    } catch (err) {
+      errorBox.textContent = "Network error—please check your connection and try again.";
+      errorBox.classList.add("visible");
+      submitBtn.textContent = originalBtnText;
+      submitBtn.disabled = false;
     }
   });
 }
