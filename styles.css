@@ -716,3 +716,63 @@ h1, h2, h3, h4 {
   background-color: var(--red);
   color: var(--surface);
 }
+
+/* Separate RSVP Page Back Button */
+.top-nav {
+  text-align: left;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg-offwhite);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.back-link svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease, stroke 0.25s ease;
+}
+
+.back-link:hover {
+  border-color: var(--gold);
+  color: var(--red);
+  background-color: var(--surface);
+}
+
+.back-link:hover svg {
+  stroke: var(--red);
+  transform: translateX(-3px);
+}
+
+.rsvp-hero {
+  padding-top: 0.5rem;
+  padding-bottom: 0;
+}
+
+.rsvp-hero .subtitle {
+  margin-bottom: 1.5rem;
+}
+
+.rsvp-page-section {
+  padding: 0 1rem 2.5rem;
+}

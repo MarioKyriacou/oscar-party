@@ -15,8 +15,14 @@
 <body>
   <div class="page-frame">
     <!-- Back Link -->
+    <!-- Back Link -->
     <nav class="top-nav">
-      <a href="index.html" class="back-link">&larr; Back to Invitation</a>
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Back to Invitation</span>
+      </a>
     </nav>
 
     <!-- Header -->
@@ -60,6 +66,7 @@
         action="https://formspree.io/f/xwlbrelz"
         method="POST"
       >
+      <input type="hidden" name="_next" value="https://mariokyriacou.github.io//oscars-party/thanks.html" />
         <div class="form-group">
           <label for="guest-name">Full Name</label>
           <input
