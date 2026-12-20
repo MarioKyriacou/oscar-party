@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; 4x6 Invite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only print button */
+    .print-bar {
+      text-align: center;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: var(--surface);
+      border: 1px solid var(--red);
+      padding: 10px 26px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .print-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 4x6 Landscape Card (6in x 4in) */
+    .card {
+      width: 6in;
+      height: 4in;
+      background-color: var(--surface);
+      padding: 0.22in;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+      page-break-after: always;
+    }
+
+    .card:last-of-type {
+      page-break-after: auto;
+    }
+
+    /* Outer solid gold border */
+    .outer-frame {
+      flex: 1;
+      border: 1pt solid var(--gold);
+      padding: 2.2mm;
+      display: flex;
+    }
+
+    /* Inner hairline gold border */
+    .inner-frame {
+      flex: 1;
+      border: 0.5pt solid var(--border);
+      padding: 5.5mm 9mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    /* Typography */
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 5.5pt;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 25pt;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 1.5mm;
+    }
+
+    h1 span {
+      font-style: italic;
+      text-transform: none;
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 24pt;
+      margin-left: 4px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      width: 58mm;
+      margin: 2mm auto 1.5mm;
+    }
+
+    .divider span {
+      flex: 1;
+      height: 0.5pt;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .divider svg {
+      width: 5.2mm;
+      height: 10.4mm;
+      fill: var(--gold);
+    }
+
+    .invite-lead {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+
+    /* Details Block */
+    .details-block {
+      width: 100%;
+      max-width: 108mm;
+      border-top: 0.5pt solid var(--border);
+      border-bottom: 0.5pt solid var(--border);
+      padding: 2.8mm 0;
+    }
+
+    .date-line {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 12.5pt;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 1mm;
+    }
+
+    .time-line {
+      font-size: 5.6pt;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .dress-code {
+      margin-top: 1.2mm;
+      font-size: 5.2pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Official Rule Box */
+    .rule-box {
+      width: 100%;
+      max-width: 108mm;
+      border: 0.6pt dashed var(--gold);
+      background-color: var(--bg-offwhite);
+      padding: 2.2mm 4mm;
+    }
+
+    .rule-title {
+      display: block;
+      font-size: 5pt;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8mm;
+    }
+
+    .rule-box p {
+      font-size: 5.8pt;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .rule-box strong {
+      color: var(--red);
+    }
+
+    /* Back Card Layout (Side-by-Side) */
+    .back-inner {
+      justify-content: center;
+      gap: 4mm;
+    }
+
+    .back-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9mm;
+      width: 100%;
+      max-width: 112mm;
+      text-align: left;
+    }
+
+    .qr-frame {
+      flex: 0 0 auto;
+      padding: 2.5mm;
+      border: 0.7pt solid var(--gold);
+      background-color: var(--surface);
+    }
+
+    .qr-frame img {
+      width: 31mm;
+      height: 31mm;
+      display: block;
+    }
+
+    .back-copy {
+      flex: 1;
+    }
+
+    .back-heading {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18pt;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 1mm 0 2mm;
+    }
+
+    .qr-caption {
+      font-size: 6.5pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .qr-url {
+      font-size: 5.4pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2mm;
+    }
+
+    .host-footer {
+      font-size: 5.2pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2.5mm;
+      border-top: 0.5pt solid var(--border);
+      width: 48mm;
+      text-align: center;
+    }
+
+    /* Print Settings */
+    @page {
+      size: 6in 4in;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .card {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <p class="print-hint">In Print settings, choose <strong>6 × 4 in (Landscape)</strong>, <strong>Margins: None</strong>, and <strong>Scale: 100%</strong>.</p>
+  </div>
+
+  <!-- FRONT OF INVITATION -->
+  <section class="card">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <div>
+          <p class="eyebrow">The 99th Academy Awards</p>
+          <h1>The Oscars <span>Viewing Party</span></h1>
+          <div class="divider">
+            <span></span>
+            <svg viewBox="0 0 64 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="32" cy="14" rx="5.5" ry="6.8" />
+              <rect x="29.5" y="19.5" width="5" height="4.5" />
+              <path d="
+                M29.5 23.5
+                C22 23.5, 17 26.5, 17.5 33
+                C18 41, 20.5 48, 23 53
+                C24.5 56, 24.5 61, 23.8 66
+                L25.8 99.5
+                L38.2 99.5
+                L40.2 66
+                C39.5 61, 39.5 56, 41 53
+                C43.5 48, 46 41, 46.5 33
+                C47 26.5, 42 23.5, 34.5 23.5
+                Z" />
+              <rect x="23" y="100.5" width="18" height="3.5" rx="1.5" />
+              <path d="M21 105.5h22l1.5 6h-25z" />
+              <path d="M18 113h28l1 6.5H17z" />
+              <rect x="15.5" y="120.5" width="33" height="2.8" rx="1.2" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="invite-lead">You are cordially invited to join us for a night of cinema</p>
+        </div>
+
+        <div class="details-block">
+          <p class="date-line">Sunday, 14 March 2027</p>
+          <p class="time-line">Doors Open at 19:00 &bull; Winner&rsquo;s Toast at 02:00</p>
+          <p class="dress-code">Black Tie Optional</p>
+        </div>
+
+        <div class="rule-box">
+          <span class="rule-title">Official Party Rule</span>
+          <p>
+            Nominations drop Thursday, January 21, 2027. Every guest must watch
+            <strong>ALL</strong> 10 Best Picture nominees before the ceremony!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK OF INVITATION -->
+  <section class="card">
+    <div class="outer-frame">
+      <div class="inner-frame back-inner">
+        <div class="back-grid">
+          <div class="qr-frame">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&color=241f1c&bgcolor=fffdf9&data=https://mariokyriacou.github.io/oscar-party/"
+              alt="QR Code to Oscars Party Website"
+            />
+          </div>
+          <div class="back-copy">
+            <p class="eyebrow">Confirm &amp; Predict</p>
+            <h2 class="back-heading">RSVP &amp; Ballot</h2>
+            <p class="qr-caption">
+              Scan to confirm your attendance, check the 10-film watchlist,
+              and lock in your 24-category predictions ballot after
+              <strong>January 21, 2027</strong>.
+            </p>
+            <p class="qr-url">mariokyriacou.github.io/oscar-party</p>
+          </div>
+        </div>
+
+        <p class="host-footer">Hosted by Mario</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

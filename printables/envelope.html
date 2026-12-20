@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; 4x6 Envelope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 32px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .print-bar {
+      text-align: center;
+      max-width: 560px;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: #fffdf9;
+      border: 1px solid var(--red);
+      padding: 10px 26px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .print-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* 4x6 Landscape Envelope (6in x 4in) */
+    .envelope {
+      width: 6in;
+      height: 4in;
+      background-color: #faf7f2;
+      padding: 7mm 9mm;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Row: Return Address (Left) + Stamp Guide (Right) */
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .return-address {
+      max-width: 64mm;
+      padding-bottom: 2mm;
+      border-bottom: 0.5pt solid var(--gold);
+    }
+
+    .return-label {
+      display: block;
+      font-size: 4.8pt;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8mm;
+    }
+
+    .return-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .return-lines {
+      font-size: 5.4pt;
+      line-height: 1.45;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5mm;
+    }
+
+    /* Stamp guide (visible on screen only, hidden on print) */
+    .stamp-guide {
+      width: 17mm;
+      height: 20mm;
+      border: 0.5pt dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 4.8pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(196, 154, 61, 0.7);
+    }
+
+    /* Center: Recipient Address */
+    .recipient-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 3mm;
+    }
+
+    .recipient-address {
+      text-align: left;
+      min-width: 68mm;
+      border-left: 1pt solid var(--gold);
+      padding-left: 4.5mm;
+    }
+
+    .recipient-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16pt;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1mm;
+    }
+
+    .recipient-lines {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 11.5pt;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    /* Bottom Footer Tagline */
+    .bottom-tag {
+      text-align: center;
+      font-size: 4.8pt;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bottom-tag span {
+      color: var(--red);
+      margin: 0 1.5mm;
+    }
+
+    /* Print Settings */
+    @page {
+      size: 6in 4in;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .envelope {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+
+      .stamp-guide {
+        visibility: hidden;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print 4x6 Envelope</button>
+    <p class="print-hint">
+      Click any name or address directly on the envelope to edit it before printing.<br />
+      In Print settings, choose <strong>6 × 4 in (Landscape)</strong>, <strong>Margins: None</strong>, and <strong>Scale: 100%</strong>.
+    </p>
+  </div>
+
+  <!-- 4x6 Envelope -->
+  <section class="envelope">
+    <div class="top-row">
+      <!-- Your Return Address -->
+      <div class="return-address" contenteditable="true">
+        <span class="return-label">From</span>
+        <p class="return-name">Mario Kyriacou</p>
+        <p class="return-lines">
+          123 Your Street<br />
+          Salford, M1 1AA<br />
+          United Kingdom
+        </p>
+      </div>
+
+      <!-- Stamp guide (hidden on print) -->
+      <div class="stamp-guide">
+        Stamp<br />Here
+      </div>
+    </div>
+
+    <!-- Guest Address -->
+    <div class="recipient-wrap">
+      <div class="recipient-address" contenteditable="true">
+        <p class="recipient-name">Guest Full Name</p>
+        <p class="recipient-lines">
+          456 Recipient Street<br />
+          City, Postcode<br />
+          Country
+        </p>
+      </div>
+    </div>
+
+    <!-- Subtle Event Footer -->
+    <p class="bottom-tag">
+      The 99th Academy Awards <span>&bull;</span> Viewing Party
+    </p>
+  </section>
+</body>
+</html>
