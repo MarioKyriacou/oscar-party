@@ -43,6 +43,14 @@ document.addEventListener("click", () => {
 });
 
 // --- Form Validation & Custom Redirect ---
+// --- EmailJS Setup  ---
+const EMAILJS_PUBLIC_KEY = "gcPctskMiV6BxmPer";
+const EMAILJS_SERVICE_ID = "service_u9kgswi";
+const EMAILJS_TEMPLATE_ID = "template_nne0q9o";
+
+emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+// --- Form Validation, Formspree & EmailJS Guest Receipt ---
 const rsvpForm = document.getElementById("rsvp-form");
 const errorBox = document.getElementById("form-error");
 
@@ -84,7 +92,7 @@ if (rsvpForm && errorBox) {
       return;
     }
 
-    // Send to Formspree in the background
+    // Send to Formspree first, then EmailJS
     const originalBtnText = submitBtn.textContent;
     submitBtn.textContent = "Sending...";
     submitBtn.disabled = true;
@@ -99,7 +107,14 @@ if (rsvpForm && errorBox) {
       });
 
       if (response.ok) {
-        // Redirect directly to your custom thank-you page
+        // Send the confirmation email receipt to the guest
+        try {
+          await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, rsvpForm);
+        } catch (emailErr) {
+          console.warn("Guest receipt email failed to send:", emailErr);
+        }
+
+        // Always redirect to thank-you page once Formspree succeeds
         window.location.href = "thanks.html";
       } else {
         const data = await response.json();
