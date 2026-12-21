@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; Single-Page A4 Ballot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .print-bar {
+      text-align: center;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: var(--surface);
+      border: 1px solid var(--red);
+      padding: 10px 26px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .print-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Single A4 Page (210mm x 297mm) */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background-color: var(--surface);
+      padding: 5.5mm;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+    }
+
+    /* Double-line Gold Frame */
+    .outer-frame {
+      flex: 1;
+      border: 1.1pt solid var(--gold);
+      padding: 2mm;
+      display: flex;
+    }
+
+    .inner-frame {
+      flex: 1;
+      border: 0.5pt solid var(--border);
+      padding: 4.5mm 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    .ballot-header {
+      text-align: center;
+      border-bottom: 0.5pt solid var(--border);
+      padding-bottom: 2.5mm;
+      margin-bottom: 3mm;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 5.5pt;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 20pt;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0.8mm 0;
+    }
+
+    h1 span {
+      font-style: italic;
+      text-transform: none;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6mm;
+      margin-top: 2mm;
+      font-size: 6pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .name-field {
+      flex: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+    }
+
+    .name-line {
+      flex: 1;
+      border-bottom: 0.5pt solid var(--gold);
+      height: 3.2mm;
+    }
+
+    .score-field {
+      flex: 0 0 32mm;
+      display: flex;
+      align-items: baseline;
+      gap: 1.5mm;
+    }
+
+    /* 3-Column Category Grid (8 rows x 3 columns = 24 categories) */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.8mm 4.5mm;
+      flex: 1;
+      align-content: start;
+    }
+
+    .category {
+      break-inside: avoid;
+      padding-bottom: 1.6mm;
+      border-bottom: 0.4pt dashed rgba(196, 154, 61, 0.35);
+    }
+
+    .category h2 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 5.1pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      margin-bottom: 1mm;
+      line-height: 1.2;
+    }
+
+    /* Full-width Best Picture header box */
+    /* Full-width Best Picture header box (5 columns x 2 rows = zero empty space) */
+.category-full {
+  grid-column: 1 / -1;
+  background-color: var(--bg-offwhite);
+  border: 0.6pt solid var(--border);
+  padding: 2.2mm 4mm;
+  margin-bottom: 1mm;
+}
+
+.category-full h2 {
+  text-align: center;
+  margin-bottom: 1.5mm;
+  letter-spacing: 0.16em;
+}
+
+.category-full .nominees {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2mm 3mm;
+}
+
+/* Center the last 2 categories (23 & 24) evenly */
+.bottom-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 10mm;
+}
+
+.bottom-row .category {
+  flex: 0 0 31%;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+    .nominees {
+      list-style: none;
+    }
+
+    .nominees li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.4mm;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 7.4pt;
+      line-height: 1.16;
+      color: var(--ink);
+      margin-bottom: 0.65mm;
+    }
+
+    .nominees li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Crisp Printable Checkbox */
+    .box {
+      flex: 0 0 2.2mm;
+      width: 2.2mm;
+      height: 2.2mm;
+      border: 0.55pt solid var(--gold);
+      margin-top: 0.45mm;
+      background-color: var(--surface);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 6.7pt;
+    }
+
+    /* Tie-breaker bar */
+.tiebreaker {
+  grid-column: 1 / -1;
+  width: 100%;
+  border: 0.6pt dashed var(--gold);
+  background-color: var(--bg-offwhite);
+  padding: 2mm 4mm;
+  margin-top: 2mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+    .tiebreaker-text {
+      font-size: 5.6pt;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .tiebreaker-text strong {
+      font-size: 5.2pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-right: 2mm;
+    }
+
+    .tiebreaker-line {
+      flex: 0 0 38mm;
+      border-bottom: 0.6pt solid var(--gold);
+      height: 4.5mm;
+      text-align: center;
+      font-size: 4.8pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0.5mm;
+    }
+
+    /* Footer */
+    .ballot-footer {
+      text-align: center;
+      margin-top: 2mm;
+      padding-top: 1.8mm;
+      border-top: 0.5pt solid var(--border);
+      font-size: 5.2pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ballot-footer span {
+      color: var(--red);
+      margin: 0 1.5mm;
+    }
+
+    /* Print Settings */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <p class="print-hint">
+      In Print settings, choose <strong>A4 Portrait</strong>, <strong>Margins: None</strong>, and <strong>Scale: 100%</strong>.
+    </p>
+  </div>
+
+  <!-- SINGLE A4 PAGE: ALL 24 CATEGORIES -->
+  <section class="page">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <div>
+          <header class="ballot-header">
+            <p class="eyebrow">The 99th Academy Awards &bull; Viewing Party</p>
+            <h1>Official <span>Ballot</span></h1>
+            <div class="name-row">
+              <div class="name-field">
+                <span>Guest Name:</span>
+                <div class="name-line"></div>
+              </div>
+              <div class="score-field">
+                <span>Score:</span>
+                <div class="name-line"></div>
+                <span>/ 24</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="categories-grid">
+            <!-- 1. Best Picture -->
+            <div class="category category-full">
+              <h2>1. Best Picture</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Bugonia</span></li>
+                <li><span class="box"></span><span>F1</span></li>
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Hamnet</span></li>
+                <li><span class="box"></span><span>Marty Supreme</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>The Secret Agent</span></li>
+                <li><span class="box"></span><span>Sentimental Value</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+                <li><span class="box"></span><span>Train Dreams</span></li>
+              </ul>
+            </div>
+
+            <!-- 2. Best Director -->
+            <div class="category">
+              <h2>2. Best Director</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Paul Thomas Anderson <span class="sub">– One Battle After Another</span></span></li>
+                <li><span class="box"></span><span>Ryan Coogler <span class="sub">– Sinners</span></span></li>
+                <li><span class="box"></span><span>Josh Safdie <span class="sub">– Marty Supreme</span></span></li>
+                <li><span class="box"></span><span>Joachim Trier <span class="sub">– Sentimental Value</span></span></li>
+                <li><span class="box"></span><span>Chloé Zhao <span class="sub">– Hamnet</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 3. Best Actor -->
+            <div class="category">
+              <h2>3. Best Actor</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Timothée Chalamet <span class="sub">– Marty Supreme</span></span></li>
+                <li><span class="box"></span><span>Leonardo DiCaprio <span class="sub">– One Battle After Another</span></span></li>
+                <li><span class="box"></span><span>Ethan Hawke <span class="sub">– Blue Moon</span></span></li>
+                <li><span class="box"></span><span>Michael B. Jordan <span class="sub">– Sinners</span></span></li>
+                <li><span class="box"></span><span>Wagner Moura <span class="sub">– The Secret Agent</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 4. Best Actress -->
+            <div class="category">
+              <h2>4. Best Actress</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Jessie Buckley <span class="sub">– Hamnet</span></span></li>
+                <li><span class="box"></span><span>Rose Byrne <span class="sub">– If I Had Legs I&rsquo;d Kick You</span></span></li>
+                <li><span class="box"></span><span>Kate Hudson <span class="sub">– Song Sung Blue</span></span></li>
+                <li><span class="box"></span><span>Renate Reinsve <span class="sub">– Sentimental Value</span></span></li>
+                <li><span class="box"></span><span>Emma Stone <span class="sub">– Bugonia</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 5. Best Supporting Actor -->
+            <div class="category">
+              <h2>5. Supporting Actor</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Benicio del Toro <span class="sub">– One Battle After Another</span></span></li>
+                <li><span class="box"></span><span>Jacob Elordi <span class="sub">– Frankenstein</span></span></li>
+                <li><span class="box"></span><span>Delroy Lindo <span class="sub">– Sinners</span></span></li>
+                <li><span class="box"></span><span>Sean Penn <span class="sub">– One Battle After Another</span></span></li>
+                <li><span class="box"></span><span>Stellan Skarsgård <span class="sub">– Sentimental Value</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 6. Best Supporting Actress -->
+            <div class="category">
+              <h2>6. Supporting Actress</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Elle Fanning <span class="sub">– Sentimental Value</span></span></li>
+                <li><span class="box"></span><span>Inga Ibsdotter Lilleaas <span class="sub">– Sentimental Value</span></span></li>
+                <li><span class="box"></span><span>Amy Madigan <span class="sub">– Weapons</span></span></li>
+                <li><span class="box"></span><span>Wunmi Mosaku <span class="sub">– Sinners</span></span></li>
+                <li><span class="box"></span><span>Teyana Taylor <span class="sub">– One Battle After Another</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 7. Best Casting -->
+            <div class="category">
+              <h2>7. Best Casting</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Gabriel Domingues <span class="sub">– The Secret Agent</span></span></li>
+                <li><span class="box"></span><span>Nina Gold <span class="sub">– Hamnet</span></span></li>
+                <li><span class="box"></span><span>Cassandra Kulukundis <span class="sub">– One Battle After Another</span></span></li>
+                <li><span class="box"></span><span>Francine Maisler <span class="sub">– Sinners</span></span></li>
+                <li><span class="box"></span><span>Jennifer Venditti <span class="sub">– Marty Supreme</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 8. Best Original Screenplay -->
+            <div class="category">
+              <h2>8. Original Screenplay</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Blue Moon</span></li>
+                <li><span class="box"></span><span>It Was Just an Accident</span></li>
+                <li><span class="box"></span><span>Marty Supreme</span></li>
+                <li><span class="box"></span><span>Sentimental Value</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+              </ul>
+            </div>
+
+            <!-- 9. Best Adapted Screenplay -->
+            <div class="category">
+              <h2>9. Adapted Screenplay</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Bugonia</span></li>
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Hamnet</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>Train Dreams</span></li>
+              </ul>
+            </div>
+
+            <!-- 10. Best Animated Feature -->
+            <div class="category">
+              <h2>10. Animated Feature</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Arco</span></li>
+                <li><span class="box"></span><span>Elio</span></li>
+                <li><span class="box"></span><span>KPop Demon Hunters</span></li>
+                <li><span class="box"></span><span>Little Amélie or the Character of Rain</span></li>
+                <li><span class="box"></span><span>Zootopia 2</span></li>
+              </ul>
+            </div>
+
+            <!-- 11. Best International Feature -->
+            <div class="category">
+              <h2>11. International Feature</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>It Was Just an Accident <span class="sub">(France)</span></span></li>
+                <li><span class="box"></span><span>The Secret Agent <span class="sub">(Brazil)</span></span></li>
+                <li><span class="box"></span><span>Sentimental Value <span class="sub">(Norway)</span></span></li>
+                <li><span class="box"></span><span>Sirāt <span class="sub">(Spain)</span></span></li>
+                <li><span class="box"></span><span>The Voice of Hind Rajab <span class="sub">(Tunisia)</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 12. Best Documentary Feature -->
+            <div class="category">
+              <h2>12. Documentary Feature</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>The Alabama Solution</span></li>
+                <li><span class="box"></span><span>Come See Me in the Good Light</span></li>
+                <li><span class="box"></span><span>Cutting Through Rocks</span></li>
+                <li><span class="box"></span><span>Mr. Nobody Against Putin</span></li>
+                <li><span class="box"></span><span>The Perfect Neighbor</span></li>
+              </ul>
+            </div>
+
+            <!-- 13. Best Cinematography -->
+            <div class="category">
+              <h2>13. Cinematography</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Marty Supreme</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+                <li><span class="box"></span><span>Train Dreams</span></li>
+              </ul>
+            </div>
+
+            <!-- 14. Best Film Editing -->
+            <div class="category">
+              <h2>14. Film Editing</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>F1</span></li>
+                <li><span class="box"></span><span>Marty Supreme</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>Sentimental Value</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+              </ul>
+            </div>
+
+            <!-- 15. Best Production Design -->
+            <div class="category">
+              <h2>15. Production Design</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Hamnet</span></li>
+                <li><span class="box"></span><span>Marty Supreme</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+              </ul>
+            </div>
+
+            <!-- 16. Best Costume Design -->
+            <div class="category">
+              <h2>16. Costume Design</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Avatar: Fire and Ash</span></li>
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Hamnet</span></li>
+                <li><span class="box"></span><span>Marty Supreme</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+              </ul>
+            </div>
+
+            <!-- 17. Best Makeup and Hairstyling -->
+            <div class="category">
+              <h2>17. Makeup &amp; Hairstyling</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Kokuho</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+                <li><span class="box"></span><span>The Smashing Machine</span></li>
+                <li><span class="box"></span><span>The Ugly Stepsister</span></li>
+              </ul>
+            </div>
+
+            <!-- 18. Best Sound -->
+            <div class="category">
+              <h2>18. Best Sound</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>F1</span></li>
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+                <li><span class="box"></span><span>Sirāt</span></li>
+              </ul>
+            </div>
+
+            <!-- 19. Best Visual Effects -->
+            <div class="category">
+              <h2>19. Visual Effects</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Avatar: Fire and Ash</span></li>
+                <li><span class="box"></span><span>F1</span></li>
+                <li><span class="box"></span><span>Jurassic World Rebirth</span></li>
+                <li><span class="box"></span><span>The Lost Bus</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+              </ul>
+            </div>
+
+            <!-- 20. Best Original Score -->
+            <div class="category">
+              <h2>20. Original Score</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Bugonia</span></li>
+                <li><span class="box"></span><span>Frankenstein</span></li>
+                <li><span class="box"></span><span>Hamnet</span></li>
+                <li><span class="box"></span><span>One Battle After Another</span></li>
+                <li><span class="box"></span><span>Sinners</span></li>
+              </ul>
+            </div>
+
+            <!-- 21. Best Original Song -->
+            <div class="category">
+              <h2>21. Original Song</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>&ldquo;Dear Me&rdquo; <span class="sub">– Relentless</span></span></li>
+                <li><span class="box"></span><span>&ldquo;Golden&rdquo; <span class="sub">– KPop Demon Hunters</span></span></li>
+                <li><span class="box"></span><span>&ldquo;I Lied to You&rdquo; <span class="sub">– Sinners</span></span></li>
+                <li><span class="box"></span><span>&ldquo;Sweet Dreams of Joy&rdquo; <span class="sub">– Viva Verdi!</span></span></li>
+                <li><span class="box"></span><span>&ldquo;Train Dreams&rdquo; <span class="sub">– Train Dreams</span></span></li>
+              </ul>
+            </div>
+
+            <!-- 22. Best Animated Short Film -->
+            <div class="category">
+              <h2>22. Animated Short</h2>
+              <ul class="nominees">
+                <li><span class="box"></span><span>Butterfly</span></li>
+                <li><span class="box"></span><span>Forevergreen</span></li>
+                <li><span class="box"></span><span>The Girl Who Cried Pearls</span></li>
+                <li><span class="box"></span><span>Retirement Plan</span></li>
+                <li><span class="box"></span><span>The Three Sisters</span></li>
+              </ul>
+            </div>
+
+            <div class="bottom-row">
+              <!-- 23. Best Documentary Short Film -->
+              <div class="category">
+                <h2>23. Documentary Short</h2>
+                <ul class="nominees">
+                  <li><span class="box"></span><span>All the Empty Rooms</span></li>
+                  <li><span class="box"></span><span>Armed Only with a Camera</span></li>
+                  <li><span class="box"></span><span>Children No More</span></li>
+                  <li><span class="box"></span><span>The Devil Is Busy</span></li>
+                  <li><span class="box"></span><span>Perfectly a Strangeness</span></li>
+                </ul>
+              </div>
+
+              <!-- 24. Best Live Action Short Film -->
+              <div class="category">
+                <h2>24. Live Action Short</h2>
+                <ul class="nominees">
+                  <li><span class="box"></span><span>Butcher&rsquo;s Stain</span></li>
+                  <li><span class="box"></span><span>A Friend of Dorothy</span></li>
+                  <li><span class="box"></span><span>Jane Austen&rsquo;s Period Drama</span></li>
+                  <li><span class="box"></span><span>The Singers</span></li>
+                  <li><span class="box"></span><span>Two People Exchanging Saliva</span></li>
+                </ul>
+              </div>
+            </div>
+
+          <div class="tiebreaker">
+            <div class="tiebreaker-text">
+              <strong>Tie-Breaker:</strong>
+              Exact runtime of the 99th Academy Awards telecast (e.g., 3h 28m)?
+            </div>
+            <div class="tiebreaker-line">Hrs / Mins</div>
+          </div>
+        </div>
+
+        <footer class="ballot-footer">
+          Tally Score at 02:00 AM Winner&rsquo;s Toast <span>&bull;</span> Hosted by Mario <span>&bull;</span> 2026 Placeholder Nominees
+        </footer>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
