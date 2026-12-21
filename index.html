@@ -285,5 +285,97 @@
   </div>
 
   <script src="script.js"></script>
+  <!-- Hidden Host Printables Drawer (Triple-click footer to open) -->
+<div id="host-drawer" style="
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffdf9;
+  border: 1px solid #c49a3d;
+  box-shadow: 0 12px 30px rgba(36, 31, 28, 0.2);
+  padding: 12px 20px;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 999;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+">
+  <span style="color: #8c1d28; font-weight: 600;">Host Tools:</span>
+  <a href="invite.html" target="_blank" style="color: #241f1c; text-decoration: none; border-bottom: 1px solid #c49a3d;">Invite</a>
+  <a href="envelope.html" target="_blank" style="color: #241f1c; text-decoration: none; border-bottom: 1px solid #c49a3d;">Envelope</a>
+  <a href="ballot-print.html" target="_blank" style="color: #241f1c; text-decoration: none; border-bottom: 1px solid #c49a3d;">Print Ballot</a>
+  <a href="ballot.html" target="_blank" style="color: #241f1c; text-decoration: none; border-bottom: 1px solid #c49a3d;">Online Ballot</a>
+  <button id="toggle-watchlist-btn" type="button" style="
+    background: none;
+    border: none;
+    border-bottom: 1px solid #8c1d28;
+    color: #8c1d28;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0;
+  ">Show Watchlist</button>
+  <button id="close-host-drawer" type="button" style="
+    background: none;
+    border: none;
+    color: #6e655e;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 6px;
+  ">&times;</button>
+</div>
+
+<script>
+  const footer = document.querySelector(".footer");
+  const hostDrawer = document.getElementById("host-drawer");
+  const closeDrawer = document.getElementById("close-host-drawer");
+  const toggleWatchlistBtn = document.getElementById("toggle-watchlist-btn");
+  const watchlistSection = document.getElementById("watchlist");
+  let clickCount = 0;
+  let clickTimer;
+
+  if (footer && hostDrawer) {
+    footer.addEventListener("click", () => {
+      clickCount++;
+      clearTimeout(clickTimer);
+      if (clickCount === 3) {
+        const pass = prompt("Host passcode:");
+        if (pass === "oscars2027") {
+          hostDrawer.style.display = "flex";
+        }
+        clickCount = 0;
+      } else {
+        clickTimer = setTimeout(() => (clickCount = 0), 600);
+      }
+    });
+
+    closeDrawer.addEventListener("click", () => {
+      hostDrawer.style.display = "none";
+    });
+  }
+
+  if (toggleWatchlistBtn && watchlistSection) {
+    toggleWatchlistBtn.addEventListener("click", () => {
+      const isHidden = watchlistSection.hasAttribute("hidden");
+      if (isHidden) {
+        watchlistSection.removeAttribute("hidden");
+        toggleWatchlistBtn.textContent = "Hide Watchlist";
+        watchlistSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        watchlistSection.setAttribute("hidden", "");
+        toggleWatchlistBtn.textContent = "Show Watchlist";
+      }
+    });
+  }
+</script>
 </body>
 </html>
