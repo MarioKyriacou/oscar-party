@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; Cocktail &amp; Snack Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .print-bar {
+      text-align: center;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: var(--surface);
+      border: 1px solid var(--red);
+      padding: 10px 26px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .print-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Single A4 Page (210mm x 297mm) */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background-color: var(--surface);
+      padding: 7mm;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+    }
+
+    /* Double-line Gold Frame */
+    .outer-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.2pt solid var(--gold);
+      padding: 2.5mm;
+      display: flex;
+    }
+
+    .inner-frame {
+      width: 100%;
+      height: 100%;
+      border: 0.6pt solid var(--border);
+      padding: 10mm 14mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    .menu-header {
+      text-align: center;
+      border-bottom: 0.6pt solid var(--border);
+      padding-bottom: 6mm;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 32pt;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 2mm 0 1mm;
+    }
+
+    h1 span {
+      font-style: italic;
+      text-transform: none;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-size: 7pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2mm;
+    }
+
+    /* Menu Body */
+    .menu-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 4mm 0;
+    }
+
+    .menu-section {
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4mm;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      flex: 0 0 18mm;
+      height: 0.5pt;
+      background-color: var(--border);
+    }
+
+    .menu-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4.2mm;
+    }
+
+    .menu-item {
+      max-width: 130mm;
+      margin: 0 auto;
+    }
+
+    .item-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 14.5pt;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .item-tag {
+      font-family: "Montserrat", sans-serif;
+      font-size: 5.5pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-left: 2mm;
+      vertical-align: middle;
+    }
+
+    .item-desc {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 10.5pt;
+      color: var(--muted);
+      line-height: 1.3;
+      margin-top: 0.8mm;
+    }
+
+    /* Two-column Snacks box */
+    .snacks-box {
+      background-color: var(--bg-offwhite);
+      border: 0.6pt solid var(--border);
+      padding: 6mm 8mm;
+    }
+
+    .snacks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm 8mm;
+      text-align: center;
+    }
+
+    /* Zero-Proof / Late Night Strip */
+    .note-strip {
+      border-top: 0.5pt dashed var(--gold);
+      border-bottom: 0.5pt dashed var(--gold);
+      padding: 3.5mm 4mm;
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 10.5pt;
+      color: var(--ink);
+    }
+
+    .note-strip strong {
+      font-family: "Montserrat", sans-serif;
+      font-style: normal;
+      font-size: 6pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-right: 2mm;
+    }
+
+    /* Footer */
+    .menu-footer {
+      text-align: center;
+      padding-top: 4.5mm;
+      border-top: 0.6pt solid var(--border);
+      font-size: 6.5pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .menu-footer span {
+      color: var(--red);
+      margin: 0 2mm;
+    }
+
+    /* Print Settings */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <p class="print-hint">
+      In Print settings, choose <strong>A4 Portrait</strong>, <strong>Margins: None</strong>, and <strong>Scale: 100%</strong>.
+    </p>
+  </div>
+
+  <section class="page">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <header class="menu-header">
+          <p class="eyebrow">The 99th Academy Awards &bull; Viewing Party</p>
+          <h1>Cocktails &amp; <span>Bites</span></h1>
+          <p class="subtitle">Served all evening &bull; Red Carpet through Best Picture</p>
+        </header>
+
+        <main class="menu-body">
+          <!-- Signature Cocktails -->
+          <section class="menu-section">
+            <h2 class="section-title">Signature Cocktails</h2>
+            <ul class="menu-items">
+              <li class="menu-item">
+                <p class="item-name">The Golden Statue</p>
+                <p class="item-desc">Prosecco, elderflower liqueur, a splash of gin &amp; lemon twist</p>
+              </li>
+              <li class="menu-item">
+                <p class="item-name">Red Carpet Negroni</p>
+                <p class="item-desc">Dry gin, sweet vermouth, Campari &amp; charred orange peel</p>
+              </li>
+              <li class="menu-item">
+                <p class="item-name">Plot Twist Paloma</p>
+                <p class="item-desc">Tequila, ruby grapefruit, fresh lime &amp; salted rim</p>
+              </li>
+              <li class="menu-item">
+                <p class="item-name">The Standing Ovation <span class="item-tag">Mocktail</span></p>
+                <p class="item-desc">Sparkling blood orange, rosemary syrup &amp; soda</p>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Snacks & Small Plates -->
+          <section class="menu-section snacks-box">
+            <h2 class="section-title">Cinema Snacks &amp; Bites</h2>
+            <div class="snacks-grid">
+              <div class="menu-item">
+                <p class="item-name">Truffle &amp; Parmesan Popcorn</p>
+                <p class="item-desc">Warm buttered popcorn finished with flaky sea salt</p>
+              </div>
+              <div class="menu-item">
+                <p class="item-name">Pigs in a Blanket</p>
+                <p class="item-desc">Flaky puff pastry with honey mustard dip</p>
+              </div>
+              <div class="menu-item">
+                <p class="item-name">Grazing Board</p>
+                <p class="item-desc">Aged cheeses, cured meats, olives, grapes &amp; crackers</p>
+              </div>
+              <div class="menu-item">
+                <p class="item-name">Loaded Nachos</p>
+                <p class="item-desc">Melted cheddar, jalapeños, salsa &amp; guacamole</p>
+              </div>
+              <div class="menu-item">
+                <p class="item-name">Mini Caprese Skewers</p>
+                <p class="item-desc">Cherry tomato, mozzarella, fresh basil &amp; balsamic glaze</p>
+              </div>
+              <div class="menu-item">
+                <p class="item-name">Midnight Sweet Table</p>
+                <p class="item-desc">Brownie bites, macarons &amp; dark chocolate bark</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Toast Note -->
+          <div class="note-strip">
+            <strong>02:00 AM Toast:</strong>
+            Chilled bubbles served for the Best Picture envelope &amp; winner&rsquo;s trophy presentation.
+          </div>
+        </main>
+
+        <footer class="menu-footer">
+          Help Yourself <span>&bull;</span> Hosted by Mario <span>&bull;</span> 2027 Viewing Party
+        </footer>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Oscars Viewing Party 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:oscars-viewing-party-2027@mariokyriacou.github.io
+DTSTAMP:20261222T020000Z
+DTSTART:20270314T200000Z
+DTEND:20270315T023000Z
+SUMMARY:The 99th Academy Awards Viewing Party
+DESCRIPTION:Red carpet arrivals at 8:00 PM, final ballot lock-in at 10:45 PM, ceremony begins at 11:00 PM, and winner's toast at 2:00 AM.\n\nBlack Tie Optional.\n\nRSVP & Watchlist: https://mariokyriacou.github.io/oscar-party/
+LOCATION:The Screening Room (TBA)
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

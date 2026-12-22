@@ -1,3 +1,38 @@
+(function renderBallotCategories() {
+  const container = document.getElementById("ballot-categories");
+  if (!container || !window.OSCAR_NOMINEES) return;
+
+  const entries = Object.entries(window.OSCAR_NOMINEES);
+
+  container.innerHTML = entries
+    .map(([category, nominees], index) => {
+      const safeCat = category.replace(/"/g, "&quot;");
+      const optionsHtml = nominees
+        .map((nominee) => {
+          const safeVal = nominee.replace(/"/g, "&quot;");
+          return `<li role="option" data-value="${safeVal}">${nominee}</li>`;
+        })
+        .join("");
+
+      return `
+        <div class="form-group">
+          <span class="field-label">${index + 1}. ${category}</span>
+          <div class="custom-select" data-name="${safeCat}">
+            <input type="hidden" name="${safeCat}" value="" />
+            <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="select-value">Select a nominee...</span>
+              <span class="select-arrow" aria-hidden="true"></span>
+            </button>
+            <ul class="select-options" role="listbox">
+              ${optionsHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+})();
+
 // --- Custom Editorial Dropdowns ---
 document.querySelectorAll(".custom-select").forEach((select) => {
   const trigger = select.querySelector(".select-trigger");

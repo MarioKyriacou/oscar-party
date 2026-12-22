@@ -65,3 +65,100 @@ function updateNomineesCountdown() {
 
 updateNomineesCountdown();
 const nomineesTimer = setInterval(updateNomineesCountdown, 1000);
+
+// --- Confetti & Stars Celebration ---
+function launchConfetti() {
+  const layer = document.createElement("div");
+  layer.className = "confetti-layer";
+  document.body.appendChild(layer);
+
+  // Your stationery palette: champagne gold, charcoal black, and subtle crimson
+  const colors = ["#c49a3d", "#241f1c", "#e0be6c", "#111111", "#8c1d28"];
+  const totalPieces = 75;
+
+  for (let i = 0; i < totalPieces; i++) {
+    const piece = document.createElement("span");
+    const isStar = i % 3 === 0; // 1 in 3 pieces is a star
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    piece.className = `confetti-piece ${isStar ? "star" : "rect"}`;
+    if (isStar) {
+      piece.textContent = "★";
+      piece.style.color = color;
+    } else {
+      piece.style.backgroundColor = color;
+    }
+
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.setProperty("--duration", `${2.4 + Math.random() * 1.8}s`);
+    piece.style.setProperty("--delay", `${Math.random() * 0.45}s`);
+    piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+    piece.style.setProperty(
+      "--spin",
+      `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360)}deg`
+    );
+
+    layer.appendChild(piece);
+  }
+
+  setTimeout(() => layer.remove(), 5000);
+}
+
+// --- Best Picture Watchlist Tracker ---
+document.addEventListener("DOMContentLoaded", () => {
+  const posterCards = document.querySelectorAll("#watchlist .poster-card");
+  const countEl = document.getElementById("watchlist-count");
+  const fillEl = document.getElementById("watchlist-fill");
+  const storageKey = "oscar_watchlist_2027";
+
+  if (!posterCards.length || !countEl || !fillEl) return;
+
+  let watched = [];
+  try {
+    watched = JSON.parse(localStorage.getItem(storageKey)) || [];
+  } catch {
+    watched = [];
+  }
+
+  function updateUI(shouldCelebrate = false) {
+    const total = posterCards.length;
+    let done = 0;
+
+    posterCards.forEach((card) => {
+      const title = card.querySelector(".poster-title")?.textContent.trim();
+      const isWatched = watched.includes(title);
+      card.classList.toggle("is-watched", isWatched);
+      if (isWatched) done++;
+    });
+
+    countEl.textContent =
+      done === total
+        ? `${done} / ${total} — Ready for the Oscars!`
+        : `${done} / ${total} Watched`;
+    fillEl.style.width = `${(done / total) * 100}%`;
+
+    if (shouldCelebrate && done === total) {
+      launchConfetti();
+    }
+  }
+
+  posterCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const title = card.querySelector(".poster-title")?.textContent.trim();
+      if (!title) return;
+
+      const wasComplete = watched.length === posterCards.length;
+
+      if (watched.includes(title)) {
+        watched = watched.filter((item) => item !== title);
+      } else {
+        watched.push(title);
+      }
+
+      localStorage.setItem(storageKey, JSON.stringify(watched));
+      updateUI(!wasComplete && watched.length === posterCards.length);
+    });
+  });
+
+  updateUI(false);
+});

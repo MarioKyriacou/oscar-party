@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Live Scoreboard &bull; The 2027 Oscars Viewing Party</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Back to Invitation</span>
+      </a>
+    </nav>
+
+    <header class="hero menu-page-hero">
+      <p class="eyebrow">Host Only &bull; Live Tally</p>
+      <h1>Scoreboard &amp; <span>Answer Key</span></h1>
+      <p class="subtitle">
+        Import guest picks via CSV or add guests manually. Select the official winner from each dropdown
+        as envelopes are opened to auto-score everyone—everything auto-saves to this browser.
+      </p>
+    </header>
+
+    <!-- Sticky Live Leaderboard -->
+    <div class="leaderboard-bar">
+      <p class="leaderboard-title">Live Standings (Out of 24)</p>
+      <div class="leaderboard-list" id="leaderboard-list"></div>
+    </div>
+
+    <!-- Guest Controls -->
+    <div class="host-controls">
+      <div class="host-controls-row">
+        <input
+          type="text"
+          id="new-guest-input"
+          class="host-input"
+          placeholder="Add guest name"
+        />
+        <button type="button" class="host-btn" id="add-guest-btn">+ Add Guest</button>
+      </div>
+      <div class="host-controls-row host-controls-actions">
+        <input type="file" id="csv-import-input" accept=".csv" hidden />
+        <button type="button" class="host-btn secondary" id="csv-import-btn">Import CSV</button>
+        <button type="button" class="host-btn secondary" id="export-backup-btn">Export JSON</button>
+        <button type="button" class="host-btn secondary" id="import-backup-btn">Restore JSON</button>
+        <input type="file" id="import-backup-input" accept=".json" hidden />
+        <button type="button" class="host-btn secondary" id="reset-scores-btn">Reset All</button>
+      </div>
+    </div>
+
+    <!-- 24 Category Cards -->
+    <div class="ak-categories" id="ak-categories"></div>
+
+    <footer class="footer">
+      <p>The 99th Academy Awards &bull; Host Answer Key</p>
+    </footer>
+  </div>
+
+  <script src="nominees.js"></script>
+  <script src="answer-key.js"></script>
+</body>
+</html>

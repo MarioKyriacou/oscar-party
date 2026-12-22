@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; Official Winner's Envelope (4 Pages)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .print-bar {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: var(--surface);
+      border: 1px solid var(--red);
+      padding: 10px 26px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .print-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .page-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: -14px;
+    }
+
+    /* 4x6 Landscape Sheet (6in x 4in) */
+    .card {
+      width: 6in;
+      height: 4in;
+      background-color: var(--surface);
+      padding: 0.22in;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+      page-break-after: always;
+    }
+
+    .card:last-of-type {
+      page-break-after: auto;
+    }
+
+    /* Page 1: Flap-only layout (no frame so it won't hit the seam) */
+    .flap-page {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 0.65in;
+      text-align: center;
+    }
+
+    .flap-lead {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 24pt;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .seal-guide {
+      width: 12mm;
+      height: 12mm;
+      border-radius: 50%;
+      border: 0.5pt dashed rgba(140, 29, 40, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(140, 29, 40, 0.45);
+      margin-top: 8mm;
+    }
+
+    /* Double-line Gold Frame (Pages 2, 3, 4) */
+    .outer-frame {
+      flex: 1;
+      border: 1.1pt solid var(--gold);
+      padding: 2mm;
+      display: flex;
+    }
+
+    .inner-frame {
+      flex: 1;
+      border: 0.5pt solid var(--border);
+      padding: 6mm 10mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.26em;
+      font-size: 5.5pt;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    .statue-icon {
+      width: 14mm;
+      height: auto;
+      fill: var(--gold);
+      margin: 1mm 0;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      width: 48mm;
+      margin: 1.5mm auto;
+    }
+
+    .divider span {
+      flex: 1;
+      height: 0.5pt;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .envelope-title {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 16pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .envelope-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 15pt;
+      color: var(--gold);
+      margin-top: 1mm;
+    }
+
+    /* Page 4: Reveal Card Back */
+    .winner-label {
+      font-size: 5.5pt;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .winner-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+      border-bottom: 0.6pt solid var(--border);
+      padding: 0 8mm 1.5mm;
+      min-width: 76mm;
+      margin: 1mm 0;
+    }
+
+    .winner-meta {
+      font-size: 6pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 600;
+      margin-top: 1mm;
+    }
+
+    .prize-box {
+      border: 0.5pt solid var(--gold);
+      background-color: var(--bg-offwhite);
+      padding: 2mm 6mm;
+      margin-top: 2mm;
+    }
+
+    .prize-label {
+      font-size: 4.5pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .prize-text {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 11.5pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 0.5mm;
+    }
+
+    .card-footer {
+      font-size: 4.8pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .card-footer span {
+      color: var(--red);
+      margin: 0 1.5mm;
+    }
+
+    /* Print Settings */
+    @page {
+      size: 6in 4in;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar,
+      .page-label {
+        display: none;
+      }
+
+      .card {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">Print All 4 Pages</button>
+    <p class="print-hint">
+      In Print settings, choose <strong>6 &times; 4 in (Landscape)</strong>, <strong>Margins: None</strong>, and <strong>Scale: 100%</strong>.<br />
+      Click any text on Page 4 to edit the winner&rsquo;s name, score, or prize before printing.
+    </p>
+  </div>
+
+  <!-- PAGE 1: ENVELOPE FRONT (FLAP) -->
+  <p class="page-label">Page 1 &bull; Envelope Front (Flap)</p>
+  <section class="card flap-page">
+    <p class="flap-lead" contenteditable="true">And the Oscar Goes To&hellip;</p>
+  </section>
+
+  <!-- PAGE 2: ENVELOPE BACK (FLAT SIDE) -->
+  <p class="page-label">Page 2 &bull; Envelope Back (Flat Side)</p>
+  <section class="card">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <p class="eyebrow">The 99th Academy Awards</p>
+        <div>
+          <p class="envelope-title">Official Result</p>
+          <div class="divider">
+            <span></span>
+            <svg class="statue-icon" viewBox="0 0 64 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="32" cy="14" rx="5.5" ry="6.8" />
+              <rect x="29.5" y="19.5" width="5" height="4.5" />
+              <path d="M29.5 23.5 C22 23.5, 17 26.5, 17.5 33 C18 41, 20.5 48, 23 53 C24.5 56, 24.5 61, 23.8 66 L25.8 99.5 L38.2 99.5 L40.2 66 C39.5 61, 39.5 56, 41 53 C43.5 48, 46 41, 46.5 33 C47 26.5, 42 23.5, 34.5 23.5 Z" />
+              <rect x="23" y="100.5" width="18" height="3.5" rx="1.5" />
+              <path d="M21 105.5h22l1.5 6h-25z" />
+              <path d="M18 113h28l1 6.5H17z" />
+              <rect x="15.5" y="120.5" width="33" height="2.8" rx="1.2" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="envelope-sub">Best Predictor</p>
+        </div>
+        <p class="card-footer">
+          Viewing Party <span>&bull;</span> Sunday, 14 March 2027
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: INNER CARD FRONT -->
+  <p class="page-label">Page 3 &bull; Inner Card (Front)</p>
+  <section class="card">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <p class="eyebrow">Winner&rsquo;s Toast</p>
+        <div>
+          <p class="envelope-title">The 99th Oscars</p>
+          <div class="divider">
+            <span></span>
+            <svg class="statue-icon" viewBox="0 0 64 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="32" cy="14" rx="5.5" ry="6.8" />
+              <rect x="29.5" y="19.5" width="5" height="4.5" />
+              <path d="M29.5 23.5 C22 23.5, 17 26.5, 17.5 33 C18 41, 20.5 48, 23 53 C24.5 56, 24.5 61, 23.8 66 L25.8 99.5 L38.2 99.5 L40.2 66 C39.5 61, 39.5 56, 41 53 C43.5 48, 46 41, 46.5 33 C47 26.5, 42 23.5, 34.5 23.5 Z" />
+              <rect x="23" y="100.5" width="18" height="3.5" rx="1.5" />
+              <path d="M21 105.5h22l1.5 6h-25z" />
+              <path d="M18 113h28l1 6.5H17z" />
+              <rect x="15.5" y="120.5" width="33" height="2.8" rx="1.2" />
+            </svg>
+            <span></span>
+          </div>
+          <p class="envelope-sub">Best Predictor</p>
+        </div>
+        <p class="card-footer">
+          Hosted by Mario <span>&bull;</span> Viewing Party
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: INNER CARD BACK (REVEAL) -->
+  <p class="page-label">Page 4 &bull; Inner Card (Back / Reveal)</p>
+  <section class="card">
+    <div class="outer-frame">
+      <div class="inner-frame" contenteditable="true">
+        <p class="eyebrow">Winner&rsquo;s Toast</p>
+
+        <div>
+          <p class="winner-label">Congratulations To Our Champion</p>
+          <p class="winner-name">&nbsp;</p>
+          <p class="winner-meta">Score: ____ / ____ Correct Predictions</p>
+
+          <br>
+          <div class="prize-box">
+            <p class="prize-label">Grand Prize</p>
+            <p class="prize-text">Bottle of Champagne &amp; Cinema Voucher</p>
+          </div>
+        </div>
+
+        <p class="card-footer">
+          Hosted by Mario <span>&bull;</span> Thank You For Playing
+        </p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

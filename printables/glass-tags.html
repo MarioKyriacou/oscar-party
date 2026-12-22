@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; Mini Glass Tags</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .print-bar {
+      text-align: center;
+      max-width: 560px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: var(--surface);
+      border: 1px solid var(--red);
+      padding: 10px 22px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .add-btn {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background-color: var(--bg-offwhite);
+    }
+
+    .print-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* 4x6 Landscape Sheet (6in x 4in) */
+    .sheet {
+      width: 6in;
+      height: 4in;
+      background-color: var(--surface);
+      padding: 0.22in;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 0.1in;
+      page-break-after: always;
+    }
+
+    .sheet:last-of-type {
+      page-break-after: auto;
+    }
+
+    /* Individual Mini Glass Tag (~1.78in x 0.82in) */
+    /* Art Deco Cinema-Ticket Glass Tag */
+    /* Proper Cinema Ticket Stub (Reverse Rounded / Scalloped Corners) */
+    /* Proper Cinema Ticket Stub with perfectly uniform gold border */
+    .tag {
+      display: flex;
+      background-color: transparent;
+      /* Exact SVG ticket outline with concave corners and uniform stroke */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 82' preserveAspectRatio='none'%3E%3Cpath d='M 8 1 L 172 1 A 7 7 0 0 0 179 8 L 179 74 A 7 7 0 0 0 172 81 L 8 81 A 7 7 0 0 0 1 74 L 1 8 A 7 7 0 0 0 8 1 Z' fill='%23fffdf9' stroke='%23c49a3d' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    .tag-inner {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      padding: 0 3.5mm 0 3mm;
+      position: relative;
+    }
+
+    /* Subtle ticket-stub perforation line next to the hole */
+    .tag-inner::before {
+      content: "";
+      position: absolute;
+      left: 8mm;
+      top: 2mm;
+      bottom: 2mm;
+      border-left: 0.45pt dashed rgba(196, 154, 61, 0.65);
+    }
+
+    /* Tiny punch-hole guide for the crimson ribbon */
+    .hole-guide {
+      flex: 0 0 3mm;
+      width: 3mm;
+      height: 3mm;
+      border-radius: 50%;
+      border: 0.5pt dashed var(--red);
+      background-color: var(--bg-offwhite);
+    }
+
+    .tag-text {
+      flex: 1;
+      text-align: center;
+      padding-left: 1.5mm;
+    }
+
+    .tag-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13pt;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .tag-sub {
+      font-size: 4pt;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-top: 0.8mm;
+    }
+
+    /* Print Settings */
+    @page {
+      size: 6in 4in;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .sheet {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <div class="btn-row">
+      <button class="print-btn" onclick="window.print()">Print Glass Tags</button>
+      <button class="add-btn" id="add-sheet-btn" type="button">+ Add Another Sheet (12)</button>
+    </div>
+    <p class="print-hint">
+      Click any name to edit before printing. In Print settings, choose
+      <strong>6 × 4 in (Landscape)</strong>, <strong>Margins: None</strong>, and <strong>Scale: 100%</strong>.<br />
+      Trim along the outer dashed lines, punch the tiny crimson circle, and tie with ribbon.
+    </p>
+  </div>
+
+  <div id="sheets-container">
+    <section class="sheet">
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Mario</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+      <div class="tag"><div class="tag-inner"><span class="hole-guide"></span><div class="tag-text" contenteditable="true"><p class="tag-name">Guest Name</p><p class="tag-sub">99th Oscars</p></div></div></div>
+    </section>
+  </div>
+
+  <script>
+    const container = document.getElementById("sheets-container");
+    const addSheetBtn = document.getElementById("add-sheet-btn");
+
+    addSheetBtn.addEventListener("click", () => {
+      const template = container.querySelector(".sheet").cloneNode(true);
+      template.querySelectorAll(".tag-name").forEach((el) => (el.textContent = "Guest Name"));
+      container.appendChild(template);
+      template.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  </script>
+</body>
+</html>

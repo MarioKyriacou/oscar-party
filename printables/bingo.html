@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; Bingo Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .print-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .print-btn {
+      background-color: var(--red);
+      color: var(--surface);
+      border: 1px solid var(--red);
+      padding: 10px 24px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .print-btn:hover {
+      background-color: #6b141d;
+    }
+
+    .print-btn.secondary {
+      background-color: var(--surface);
+      color: var(--red);
+    }
+
+    .print-btn.secondary:hover {
+      background-color: var(--bg-offwhite);
+    }
+
+    .print-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Single A4 Page (210mm x 297mm) */
+.page {
+      width: 210mm;
+      height: 297mm;
+      background-color: var(--surface);
+      padding: 7mm;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+    }
+
+    /* Double-line Gold Frame */
+    .outer-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.2pt solid var(--gold);
+      padding: 2.5mm;
+      display: flex;
+    }
+
+    .inner-frame {
+      width: 100%;
+      height: 100%;
+      border: 0.6pt solid var(--border);
+      padding: 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    .bingo-header {
+      text-align: center;
+      border-bottom: 0.6pt solid var(--border);
+      padding-bottom: 5mm;
+      margin-bottom: 6mm;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: 32pt;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 1.5mm 0 1mm;
+    }
+
+    h1 span {
+      font-style: italic;
+      text-transform: none;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .subtitle {
+      font-size: 7.5pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2mm;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4mm;
+      margin-top: 5mm;
+      font-size: 7pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .name-line {
+      width: 65mm;
+      border-bottom: 0.6pt solid var(--gold);
+      height: 4mm;
+    }
+
+    /* 5x5 Bingo Grid */
+.bingo-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+.bingo-letters {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2.5mm;
+      margin-bottom: 2.5mm;
+      text-align: center;
+      width: 100%;
+    }
+
+    .bingo-letter {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20pt;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.06em;
+    }
+
+.bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 32mm);
+      gap: 2.5mm;
+      width: 100%;
+    }
+
+    .bingo-cell {
+      width: 100%;
+      height: 32mm;
+      overflow: hidden;
+      background-color: var(--bg-offwhite);
+      border: 0.7pt solid var(--border);
+      padding: 2.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 9.8pt;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .bingo-cell.is-free {
+      background-color: var(--red);
+      border-color: var(--gold);
+      color: var(--surface);
+      font-family: "Montserrat", sans-serif;
+      font-size: 8.5pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.45;
+    }
+
+    .bingo-cell.is-free span {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 11pt;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: #f3dfae;
+      margin-top: 1mm;
+    }
+
+    /* Footer */
+    .bingo-footer {
+      text-align: center;
+      margin-top: 6mm;
+      padding-top: 4mm;
+      border-top: 0.6pt solid var(--border);
+      font-size: 6.5pt;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bingo-footer span {
+      color: var(--red);
+      margin: 0 2mm;
+    }
+
+    /* Print Settings */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .print-bar {
+        display: none;
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0;
+        background-color: transparent;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <div class="btn-row">
+      <button type="button" class="print-btn secondary" id="shuffle-btn">&#8635; Shuffle Card</button>
+      <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <p class="print-hint">
+      Click <strong>Shuffle Card</strong> before each print to give every guest a unique board. Choose <strong>A4 Portrait</strong> &amp; <strong>Margins: None</strong>.
+    </p>
+  </div>
+
+  <section class="page">
+    <div class="outer-frame">
+      <div class="inner-frame">
+        <header class="bingo-header">
+          <p class="eyebrow">The 99th Academy Awards &bull; Viewing Party</p>
+          <h1>Oscars <span>Bingo</span></h1>
+          <p class="subtitle">Get 5 in a row &bull; Horizontal, vertical, or diagonal</p>
+          <div class="name-row">
+            <span>Guest Name:</span>
+            <div class="name-line"></div>
+          </div>
+        </header>
+
+        <div class="bingo-wrap">
+          <div class="bingo-letters" aria-hidden="true">
+            <div class="bingo-letter">O</div>
+            <div class="bingo-letter">S</div>
+            <div class="bingo-letter">C</div>
+            <div class="bingo-letter">A</div>
+            <div class="bingo-letter">R</div>
+          </div>
+          <div class="bingo-grid" id="bingo-grid"></div>
+        </div>
+
+        <footer class="bingo-footer">
+          First to Shout &ldquo;Bingo!&rdquo; Wins <span>&bull;</span> Hosted by Mario <span>&bull;</span> 2027 Viewing Party
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PROMPTS = [
+      // Speeches & Acceptance Moments
+      "Winner gets played off by the orchestra",
+      "Someone cries during their speech",
+      "\"I didn't prepare a speech\"",
+      "Winner thanks their mom",
+      "\"It's an honour just to be nominated\"",
+      "Winner forgets to thank someone & shouts back",
+      "Winner pulls a crumpled paper from their pocket",
+      "\"Wrap it up\" ignored completely",
+      "Someone mentions their kids' bedtime",
+      "Winner raises the Oscar over their head",
+      "Someone says \"I'm shaking\"",
+      "Winner reads off their phone",
+      "Two winners try to share the mic",
+      "Winner gives a shout-out to a pet",
+      "Speech gets political or makes a serious plea",
+      "Winner forgets their own category or movie title",
+      "Someone thanks their therapist or acting coach",
+      "Winner runs out of breath walking up the stairs",
+      "Winner says \"I'll make this quick\" (and doesn't)",
+      "Someone dedicates the award to a hometown",
+
+      // Presenters & Host
+      "Presenter mispronounces a name",
+      "Awkward teleprompter pause",
+      "Presenter holds the envelope upside down",
+      "Host makes a joke about the show's length",
+      "Host changes outfits",
+      "\"We still have a long show ahead\"",
+      "Joke lands in total silence",
+      "Host roasts someone in the front row",
+      "Presenters do a painful scripted bit",
+      "Host walks down into the audience",
+      "Presenter squints to read the card",
+      "Host mentions how late it is",
+      "Presenter opens the envelope the wrong way",
+      "Co-presenters awkwardly talk over each other",
+      "Host plugs their own project or movie",
+
+      // Audience & Broadcast Chaos
+      "Camera cuts to the wrong nominee",
+      "Standing ovation",
+      "Someone trips on the stairs",
+      "Bleeped swear word",
+      "Musical montage goes on too long",
+      "Audience groan or gasp at an upset",
+      "Famous person spotted eating snacks",
+      "Unexpectedly long hug in the aisle",
+      "Microphone feedback or hot mic moment",
+      "Big gasp during In Memoriam",
+      "Nominee clearly mouths \"thank god\" or \"wow\"",
+      "Camera cuts to a bored-looking celebrity",
+      "Someone wears sunglasses indoors",
+      "Awkwardly slow clap after a niche category",
+      "Winner's reaction happens while camera is on someone else",
+      "Random cutaway to someone laughing too hard",
+      "Commercial break starts right as music swells",
+      "Technical glitch or dead air moment",
+
+      // Awards & Outcomes
+      "Same film wins twice in a row",
+      "Complete sweep of technical categories",
+      "Surprise upset in a major category",
+      "A film wins its only nomination of the night",
+      "First-time nominee wins on the spot",
+      "Animated or international film gets huge cheers",
+      "Tie or joke about a tie"
+    ];
+    
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderBingoCard() {
+      const grid = document.getElementById("bingo-grid");
+      if (!grid) return;
+
+      const selected = shuffle(PROMPTS).slice(0, 24);
+      let promptIndex = 0;
+      let html = "";
+
+      for (let i = 0; i < 25; i++) {
+        if (i === 12) {
+          html += `
+            <div class="bingo-cell is-free">
+              <div>
+                Free Space
+                <span>&#9733; Oscars Night</span>
+              </div>
+            </div>
+          `;
+        } else {
+          html += `<div class="bingo-cell">${selected[promptIndex++]}</div>`;
+        }
+      }
+
+      grid.innerHTML = html;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBingoCard();
+      const shuffleBtn = document.getElementById("shuffle-btn");
+      if (shuffleBtn) shuffleBtn.addEventListener("click", renderBingoCard);
+    });
+  </script>
+</body>
+</html>

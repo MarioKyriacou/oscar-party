@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Oscars Viewing Party &bull; Host Scoring Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-offwhite: #faf7f2;
+      --surface: #fffdf9;
+      --gold: #c49a3d;
+      --red: #8c1d28;
+      --ink: #241f1c;
+      --muted: #6e655e;
+      --border: rgba(196, 154, 61, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e8e2d8;
+      font-family: "Montserrat", sans-serif;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px;
+      gap: 16px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen-only controls */
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: "Montserrat", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--surface);
+    }
+
+    .btn-primary:hover {
+      background: #6b141d;
+    }
+
+    .btn:hover:not(.btn-primary) {
+      background: var(--bg-offwhite);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 720px;
+    }
+
+    /* A4 Landscape Sheet (297mm x 210mm) */
+    .sheet {
+      width: 297mm;
+      min-height: 210mm;
+      background-color: var(--surface);
+      padding: 8mm 10mm;
+      box-shadow: 0 18px 45px rgba(36, 31, 28, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame {
+      flex: 1;
+      border: 1pt solid var(--gold);
+      padding: 1.5mm;
+      display: flex;
+    }
+
+    .inner-frame {
+      flex: 1;
+      border: 0.5pt solid var(--border);
+      padding: 4mm 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 0.8pt solid var(--gold);
+      padding-bottom: 2.5mm;
+      margin-bottom: 2.5mm;
+    }
+
+    .eyebrow {
+      font-size: 5.5pt;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19pt;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      margin-top: 0.8mm;
+    }
+
+    h1 span {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 5.8pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Scoring Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 6.2pt;
+    }
+
+    th,
+    td {
+      border: 0.4pt solid rgba(196, 154, 61, 0.38);
+      padding: 1.15mm 1.5mm;
+      vertical-align: middle;
+    }
+
+    thead th {
+      background-color: var(--bg-offwhite);
+      color: var(--ink);
+      font-size: 5.5pt;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 1.8mm 1mm;
+    }
+
+    thead th.col-category {
+      width: 44mm;
+      text-align: left;
+      color: var(--red);
+      padding-left: 2mm;
+    }
+
+    thead th.col-winner {
+      width: 34mm;
+      text-align: left;
+      padding-left: 2mm;
+    }
+
+    tbody td.cat-name {
+      font-weight: 600;
+      color: var(--ink);
+      padding-left: 2mm;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    tbody td.winner-cell {
+      color: var(--muted);
+      font-style: italic;
+      padding-left: 2mm;
+    }
+
+    tbody tr:nth-child(even) td {
+      background-color: rgba(250, 247, 242, 0.55);
+    }
+
+    tbody td.score-cell {
+      text-align: center;
+      font-weight: 700;
+      font-size: 7.5pt;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    tbody td.score-cell.mark-correct {
+      color: #2f6f3e;
+      background-color: rgba(47, 111, 62, 0.08) !important;
+    }
+
+    tbody td.score-cell.mark-wrong {
+      color: var(--red);
+      background-color: rgba(140, 29, 40, 0.06) !important;
+    }
+
+    /* Totals Row */
+    tfoot td {
+      background-color: var(--bg-offwhite);
+      border-top: 1pt solid var(--gold);
+      font-weight: 700;
+      padding: 2mm 1mm;
+      text-align: center;
+    }
+
+    tfoot td.total-label {
+      text-align: left;
+      padding-left: 2mm;
+      color: var(--red);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 6pt;
+    }
+
+    tfoot td.total-value {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 11pt;
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2mm;
+      font-size: 5pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Print Settings */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        gap: 0;
+      }
+
+      .controls,
+      .hint {
+        display: none;
+      }
+
+      .sheet {
+        box-shadow: none;
+        width: 297mm;
+        height: 210mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <button class="btn btn-primary" onclick="window.print()">Print A4 Landscape</button>
+    <button class="btn" id="add-guest-btn" type="button">+ Add Guest Column</button>
+    <button class="btn" id="remove-guest-btn" type="button">&minus; Remove Guest</button>
+    <button class="btn" id="reset-marks-btn" type="button">Clear Marks</button>
+  </div>
+  <p class="hint">
+    Click any guest name to edit. Click a score box to cycle <strong>✓</strong> &rarr; <strong>✗</strong> &rarr; blank (live totals update automatically), or print it blank to track by hand with a pen.
+  </p>
+
+  <section class="sheet">
+    <div class="frame">
+      <div class="inner-frame">
+        <header class="sheet-header">
+          <div>
+            <p class="eyebrow">The 99th Academy Awards &bull; Host Copy</p>
+            <h1>Live <span>Scoring Sheet</span></h1>
+          </div>
+          <div class="header-meta">
+            Sunday, 14 March 2027 &bull; 1 Point Per Category<br />
+            Hosted by Mario
+          </div>
+        </header>
+
+        <table id="scoring-table">
+          <thead>
+            <tr id="header-row">
+              <th class="col-category">Category</th>
+              <th class="col-winner">Official Winner</th>
+              <th class="guest-col" contenteditable="true">Guest 1</th>
+              <th class="guest-col" contenteditable="true">Guest 2</th>
+              <th class="guest-col" contenteditable="true">Guest 3</th>
+              <th class="guest-col" contenteditable="true">Guest 4</th>
+              <th class="guest-col" contenteditable="true">Guest 5</th>
+              <th class="guest-col" contenteditable="true">Guest 6</th>
+              <th class="guest-col" contenteditable="true">Guest 7</th>
+              <th class="guest-col" contenteditable="true">Guest 8</th>
+            </tr>
+          </thead>
+          <tbody id="categories-body"></tbody>
+          <tfoot>
+            <tr id="totals-row">
+              <td class="total-label" colspan="2">Total Score (Out of 24)</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+              <td class="total-value">0</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <footer class="sheet-footer">
+          <span>Tiebreaker: Closest total runtime / Best Picture runner-up</span>
+          <span>Winner&rsquo;s Toast &bull; 2:00 AM</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const categories = [
+      "Best Picture",
+      "Best Director",
+      "Best Actor",
+      "Best Actress",
+      "Supporting Actor",
+      "Supporting Actress",
+      "Best Cast",
+      "Original Screenplay",
+      "Adapted Screenplay",
+      "Animated Feature",
+      "International Feature",
+      "Documentary Feature",
+      "Documentary Short",
+      "Live Action Short",
+      "Animated Short",
+      "Original Score",
+      "Original Song",
+      "Sound",
+      "Production Design",
+      "Cinematography",
+      "Makeup & Hairstyling",
+      "Costume Design",
+      "Film Editing",
+      "Visual Effects"
+    ];
+
+    const headerRow = document.getElementById("header-row");
+    const tbody = document.getElementById("categories-body");
+    const totalsRow = document.getElementById("totals-row");
+
+    function getGuestCount() {
+      return headerRow.querySelectorAll(".guest-col").length;
+    }
+
+    function updateTotals() {
+      const guestCount = getGuestCount();
+      const totalCells = totalsRow.querySelectorAll(".total-value");
+      for (let g = 0; g < guestCount; g++) {
+        let score = 0;
+        tbody.querySelectorAll("tr").forEach((row) => {
+          const cell = row.children[g + 2];
+          if (cell && cell.classList.contains("mark-correct")) score++;
+        });
+        if (totalCells[g]) totalCells[g].textContent = score;
+      }
+    }
+
+    function makeScoreCell() {
+      const td = document.createElement("td");
+      td.className = "score-cell";
+      td.addEventListener("click", () => {
+        if (!td.classList.contains("mark-correct") && !td.classList.contains("mark-wrong")) {
+          td.classList.add("mark-correct");
+          td.textContent = "✓";
+        } else if (td.classList.contains("mark-correct")) {
+          td.classList.remove("mark-correct");
+          td.classList.add("mark-wrong");
+          td.textContent = "✗";
+        } else {
+          td.classList.remove("mark-wrong");
+          td.textContent = "";
+        }
+        updateTotals();
+      });
+      return td;
+    }
+
+    // Populate category rows
+    const initialGuests = getGuestCount();
+    categories.forEach((cat) => {
+      const tr = document.createElement("tr");
+      const tdCat = document.createElement("td");
+      tdCat.className = "cat-name";
+      tdCat.textContent = cat;
+
+      const tdWin = document.createElement("td");
+      tdWin.className = "winner-cell";
+      tdWin.contentEditable = "true";
+
+      tr.appendChild(tdCat);
+      tr.appendChild(tdWin);
+      for (let i = 0; i < initialGuests; i++) {
+        tr.appendChild(makeScoreCell());
+      }
+      tbody.appendChild(tr);
+    });
+
+    // Add Guest Column
+    document.getElementById("add-guest-btn").addEventListener("click", () => {
+      const nextNum = getGuestCount() + 1;
+      const th = document.createElement("th");
+      th.className = "guest-col";
+      th.contentEditable = "true";
+      th.textContent = `Guest ${nextNum}`;
+      headerRow.appendChild(th);
+
+      tbody.querySelectorAll("tr").forEach((row) => {
+        row.appendChild(makeScoreCell());
+      });
+
+      const tdTotal = document.createElement("td");
+      tdTotal.className = "total-value";
+      tdTotal.textContent = "0";
+      totalsRow.appendChild(tdTotal);
+    });
+
+    // Remove Guest Column
+    document.getElementById("remove-guest-btn").addEventListener("click", () => {
+      if (getGuestCount() <= 1) return;
+      headerRow.lastElementChild.remove();
+      tbody.querySelectorAll("tr").forEach((row) => row.lastElementChild.remove());
+      totalsRow.lastElementChild.remove();
+    });
+
+    // Clear all marks
+    document.getElementById("reset-marks-btn").addEventListener("click", () => {
+      tbody.querySelectorAll(".score-cell").forEach((td) => {
+        td.classList.remove("mark-correct", "mark-wrong");
+        td.textContent = "";
+      });
+      updateTotals();
+    });
+  </script>
+</body>
+</html>
